@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import { Pushpin } from '../common/Pushpin';
 import { WashiTape } from '../common/WashiTape';
 import { RubberStamp } from '../common/RubberStamp';
@@ -57,7 +57,7 @@ export const WelcomeScreen: React.FC = () => {
   // Dynamic Real-Time Stats (computed strictly from live application state)
   const solvedCount = solvedProblems.length;
 
-  // Active volunteers: strictly count active NSS collegiate volunteers in the roster/system
+  // Active volunteers: strictly count active Pin & Fix volunteers in the roster/system
   const activeCadre = (provisionedVolunteers || []).filter((v) => v.status === 'ACTIVE');
   const isCurrentVolunteerActive =
     isVolunteerLoggedIn &&
@@ -199,19 +199,18 @@ export const WelcomeScreen: React.FC = () => {
       <header className="sticky top-0 z-40 w-full bg-[#FFFDF8] border-b-2 border-[#DEC0B8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
           
-          {/* Left: NSS Seal + Wordmark */}
+          {/* Left: Pin & Fix Logo + Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-[#FFFDF8] border-2 border-[#A03818] shrink-0">
-              <img
-                src={NSS_SEAL_URL}
-                alt="National Service Scheme Seal"
+              <BrandLogo
+                alt="Pin & Fix Logo"
                 className="w-full h-full rounded-full object-cover"
               />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-['Epilogue'] font-black text-lg sm:text-xl text-[#1F1B17] tracking-tight">
-                  NSS Voice
+                  Pin &amp; Fix
                 </span>
                 <span className="hidden sm:inline text-[10px] font-mono font-bold text-[#A03818] bg-[#FFDBD1] px-2 py-0.2 rounded-full border border-[#A03818]/20">
                   Civic Desk
@@ -278,7 +277,7 @@ export const WelcomeScreen: React.FC = () => {
               </h1>
               {/* Subtitle limited to 2 lines max */}
               <p className="font-sans text-sm sm:text-base text-[#57423C] leading-relaxed max-w-xl line-clamp-2">
-                See broken streetlights, dangerous potholes, illegal garbage dumping, or leaking municipal lines? Snap a photo and post it to your ward board for student NSS volunteers to resolve with photo proof.
+                See broken streetlights, dangerous potholes, illegal garbage dumping, or leaking municipal lines? Snap a photo and post it to your ward board for Pin &amp; Fix volunteers to resolve with photo proof.
               </p>
             </div>
 
@@ -332,7 +331,7 @@ export const WelcomeScreen: React.FC = () => {
                   <div className="flex items-center justify-between mb-1">
                     <span className="inline-flex items-center gap-1 text-[9.5px] font-['Epilogue'] font-black uppercase text-[#7B5300] bg-[#FFDDAE]/70 px-1.5 py-0.5 rounded">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E8A93A]" />
-                      🟡 NSS Active
+                      🟡 Active Squad
                     </span>
                     <span className="text-[10px] font-medium text-[#7C695E]">
                       {formatDateChip(heroActive.createdAt)}
@@ -405,7 +404,7 @@ export const WelcomeScreen: React.FC = () => {
                     Verified Before &amp; After Photo Proof Required
                   </span>
                   <p className="text-[10.5px] text-[#6E5A4E] mt-0.5">
-                    NSS squads stamp every resolution with date &amp; coordinates
+                    Volunteer squads stamp every resolution with date &amp; coordinates
                   </p>
                 </div>
               )}
@@ -462,7 +461,7 @@ export const WelcomeScreen: React.FC = () => {
                   Active Volunteers
                 </div>
                 <p className="text-[11px] text-[#7C695E] mt-0.5 leading-snug">
-                  NSS collegiate student volunteers
+                  Verified community volunteers
                 </p>
               </div>
             </div>
@@ -498,7 +497,7 @@ export const WelcomeScreen: React.FC = () => {
                   Average Response
                 </div>
                 <p className="text-[11px] text-[#7C695E] mt-0.5 leading-snug">
-                  Squad triage by local NSS units
+                  Squad triage by local Pin &amp; Fix units
                 </p>
               </div>
             </div>
@@ -517,10 +516,10 @@ export const WelcomeScreen: React.FC = () => {
             </span>
           </div>
           <h2 className="font-['Epilogue'] font-black text-2xl sm:text-3xl lg:text-4xl text-[#1F1B17] tracking-tight">
-            How NSS Voice Works
+            How Pin &amp; Fix Works
           </h2>
           <p className="text-xs sm:text-sm text-[#57423C] max-w-xl mx-auto leading-relaxed">
-            Bridging the gap between concerned citizens and collegiate volunteer force to solve neighborhood issues transparently.
+            Bridging the gap between concerned citizens and local volunteer squads to solve neighborhood issues transparently.
           </p>
         </div>
 
@@ -546,7 +545,7 @@ export const WelcomeScreen: React.FC = () => {
                   Voice a Problem
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57423C] leading-relaxed">
-                  Snap a quick photo of broken infrastructure on your street. Drop a pin on the map, describe the problem, and pin it to the board for your local NSS squad to review.
+                  Snap a quick photo of broken infrastructure on your street. Drop a pin on the map, describe the problem, and pin it to the board for your local Pin &amp; Fix squad to review.
                 </p>
               </div>
             </div>
@@ -570,20 +569,20 @@ export const WelcomeScreen: React.FC = () => {
 
               <div className="space-y-1.5">
                 <span className="text-[10.5px] font-mono font-bold text-[#7B5300] uppercase tracking-wider block">
-                  Step 02 • Cadet Mobilization
+                  Step 02 • Volunteer Mobilization
                 </span>
                 <h3 className="font-['Epilogue'] font-black text-lg text-[#1F1B17]">
                   Volunteers Act
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57423C] leading-relaxed">
-                  College NSS cadets review submitted notices, prioritize based on neighbor upvotes, coordinate with ward authorities, and organize weekend on-ground resolution drives.
+                  Pin &amp; Fix volunteers review submitted notices, prioritize based on neighbor upvotes, coordinate with ward authorities, and organize weekend on-ground resolution drives.
                 </p>
               </div>
             </div>
 
             <div className="pt-4 mt-4 border-t border-[#DEC0B8]/40 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#1F1B17]">Collegiate Cadre</span>
-              <span className="text-[11px] font-bold text-[#7B5300]">Not Me But You</span>
+              <span className="font-semibold text-[#1F1B17]">Action Squad</span>
+              <span className="text-[11px] font-bold text-[#7B5300]">Pin It. Fix It.</span>
             </div>
           </div>
 
@@ -672,7 +671,7 @@ export const WelcomeScreen: React.FC = () => {
                   No active reports yet
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57423C]">
-                  Be the first to post a neighborhood issue for our NSS cadets to resolve.
+                  Be the first to post a neighborhood issue for our Pin &amp; Fix volunteers to resolve.
                 </p>
               </div>
               <button
@@ -824,7 +823,7 @@ export const WelcomeScreen: React.FC = () => {
                         {item.location}
                       </span>
                       <span className="font-bold text-[#1B4B43] shrink-0">
-                        {item.assignedSquad || 'NSS Volunteer Unit'}
+                        {item.assignedSquad || 'Pin & Fix Volunteer Unit'}
                       </span>
                     </div>
 
@@ -842,7 +841,7 @@ export const WelcomeScreen: React.FC = () => {
                   No solved problems yet
                 </h3>
                 <p className="text-xs sm:text-sm text-[#57423C]">
-                  Check back soon — our NSS squads are actively working on reported community notices.
+                  Check back soon — our Pin &amp; Fix squads are actively working on reported community notices.
                 </p>
               </div>
             </div>
@@ -869,55 +868,45 @@ export const WelcomeScreen: React.FC = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             
-            {/* Left Col: Brand, NSS Seal, College Unit Badge & Motto */}
+            {/* Left Col: Brand, Pin & Fix Logo & Motto */}
             <div className="md:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full p-0.5 bg-[#FFFDF8] border-2 border-[#A03818] shadow-xs shrink-0">
-                  <img
-                    src={NSS_SEAL_URL}
-                    alt="National Service Scheme Seal"
+                  <BrandLogo
+                    alt="Pin & Fix Logo"
                     className="w-full h-full rounded-full object-cover"
                   />
                 </div>
                 <div>
                   <span className="font-['Epilogue'] font-black text-base sm:text-lg text-[#1F1B17] block">
-                    National Service Scheme
+                    Pin &amp; Fix
                   </span>
                   <div className="flex items-center gap-1.5 text-xs text-[#7C695E]">
                     <GraduationCap className="w-3.5 h-3.5 text-[#A03818]" />
-                    <span>CMRIT NSS Unit 1 (Hyderabad)</span>
+                    <span>Community Action Noticeboard</span>
                   </div>
                 </div>
               </div>
 
               <p className="text-xs text-[#57423C] leading-relaxed max-w-sm">
-                A collaborative civic platform where neighbors anonymously voice localized infrastructure issues and collegiate NSS student volunteers mobilize to resolve them with verified photographic evidence.
+                A collaborative civic platform where neighbors anonymously voice localized infrastructure issues and dedicated community volunteers mobilize to resolve them with verified photographic evidence.
               </p>
 
               {/* Motto Pill */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6ED] border border-[#DEC0B8] text-xs text-[#57423C]">
                 <HeartHandshake className="w-3.5 h-3.5 text-[#A03818]" />
-                <span className="font-semibold text-[#1F1B17]">NSS Motto:</span>
-                <span className="font-mono text-[11px] text-[#A03818] font-bold">NOT ME BUT YOU</span>
+                <span className="font-semibold text-[#1F1B17]">Motto:</span>
+                <span className="font-mono text-[11px] text-[#A03818] font-bold">PIN IT. FIX IT. VERIFY.</span>
               </div>
 
-              {/* Contact Email & Social Link */}
+              {/* Contact Email */}
               <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs text-[#57423C]">
                 <a
-                  href="mailto:coordinator@nss.org"
+                  href="mailto:coordinator@pinandfix.org"
                   className="inline-flex items-center gap-1.5 hover:text-[#A03818] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#A03818]" />
-                  <span>coordinator@nss.org</span>
-                </a>
-                <a
-                  href="https://www.instagram.com/cmrit.nss?stkn=MWN4dnNpYTlwMDBxZA=="
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#A03818] transition-colors"
-                >
-                  <Instagram className="w-3.5 h-3.5 text-[#A03818]" />
-                  <span>@cmrit.nss</span>
+                  <span>coordinator@pinandfix.org</span>
                 </a>
               </div>
             </div>
@@ -987,7 +976,7 @@ export const WelcomeScreen: React.FC = () => {
                     onClick={() => navigateTo('about')}
                     className="touch-target py-1 hover:text-[#A03818] hover:underline cursor-pointer"
                   >
-                    About NSS Community Corkboard
+                    About Pin &amp; Fix
                   </button>
                 </li>
                 <li>
@@ -1022,10 +1011,10 @@ export const WelcomeScreen: React.FC = () => {
           {/* Bottom Copyright Strip with Tagline */}
           <div className="pt-6 border-t border-[#DEC0B8]/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7C695E]">
             <p className="font-medium">
-              Made with ❤️ by NSS volunteers • Ministry of Youth Affairs and Sports
+              Made with ❤️ by Pin &amp; Fix volunteers • Community Action Network
             </p>
             <div className="flex items-center gap-4 text-[11px]">
-              <span className="font-mono">CMRIT Hyderabad Unit</span>
+              <span className="font-mono">Pin &amp; Fix Civic Hub</span>
               <span>•</span>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

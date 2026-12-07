@@ -181,8 +181,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState<boolean>(() => {
     try {
       return (
-        localStorage.getItem('nss_admin_auth') === 'true' ||
-        sessionStorage.getItem('nss_admin_auth') === 'true'
+        localStorage.getItem('pinfix_admin_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_admin_auth') === 'true'
       );
     } catch {
       return false;
@@ -192,9 +192,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isVolunteerLoggedIn, setIsVolunteerLoggedIn] = useState<boolean>(() => {
     try {
       return (
-        localStorage.getItem('nss_volunteer_auth') === 'true' ||
-        sessionStorage.getItem('nss_volunteer_auth') === 'true' ||
-        Boolean(localStorage.getItem('nss_volunteer_profile'))
+        localStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        Boolean(localStorage.getItem('pinfix_volunteer_profile'))
       );
     } catch {
       return false;
@@ -204,15 +204,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [userRole, setUserRole] = useState<UserRole>(() => {
     try {
       if (
-        localStorage.getItem('nss_admin_auth') === 'true' ||
-        sessionStorage.getItem('nss_admin_auth') === 'true'
+        localStorage.getItem('pinfix_admin_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_admin_auth') === 'true'
       ) {
         return 'admin';
       }
       if (
-        localStorage.getItem('nss_volunteer_auth') === 'true' ||
-        sessionStorage.getItem('nss_volunteer_auth') === 'true' ||
-        Boolean(localStorage.getItem('nss_volunteer_profile'))
+        localStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        Boolean(localStorage.getItem('pinfix_volunteer_profile'))
       ) {
         return 'volunteer';
       }
@@ -223,15 +223,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [currentScreen, setCurrentScreen] = useState<AppScreen>(() => {
     try {
       if (
-        localStorage.getItem('nss_admin_auth') === 'true' ||
-        sessionStorage.getItem('nss_admin_auth') === 'true'
+        localStorage.getItem('pinfix_admin_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_admin_auth') === 'true'
       ) {
         return 'admin';
       }
       if (
-        localStorage.getItem('nss_volunteer_auth') === 'true' ||
-        sessionStorage.getItem('nss_volunteer_auth') === 'true' ||
-        Boolean(localStorage.getItem('nss_volunteer_profile'))
+        localStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        sessionStorage.getItem('pinfix_volunteer_auth') === 'true' ||
+        Boolean(localStorage.getItem('pinfix_volunteer_profile'))
       ) {
         return 'volunteer';
       }
@@ -243,16 +243,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [adminData, setAdminData] = useState<AdminData>(() => {
     try {
-      const saved = localStorage.getItem('nss_admin_data');
+      const saved = localStorage.getItem('pinfix_admin_data');
       if (saved) {
         return JSON.parse(saved);
       }
     } catch {}
     return {
-      officerId: 'OFFICER-NSS-01',
+      officerId: 'OFFICER-PF-01',
       officerName: 'Prof. S. R. Verma',
-      unit: 'CMRIT NSS Unit 1 (Hyderabad)',
-      email: 'coordinator@nss.org',
+      unit: 'Pin & Fix Civic Unit 1',
+      email: 'coordinator@pinandfix.org',
       phone: '+91 98480 12345',
       broadcastNote: 'Notice: Heavy rain expected this week. Check drainage hotspots and prioritize road safety notices.',
     };
@@ -262,7 +262,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setAdminData((prev) => {
       const updated = { ...prev, ...data };
       try {
-        localStorage.setItem('nss_admin_data', JSON.stringify(updated));
+        localStorage.setItem('pinfix_admin_data', JSON.stringify(updated));
       } catch {}
       return updated;
     });
@@ -277,7 +277,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const [communityMembers, setCommunityMembers] = useState<CommunityMember[]>(() => {
-    const saved = localStorage.getItem('nss_community_members');
+    const saved = localStorage.getItem('pinfix_community_members');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -290,7 +290,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [currentCommunityMember, setCurrentCommunityMember] = useState<CommunityMember | null>(() => {
-    const saved = localStorage.getItem('nss_current_community_member');
+    const saved = localStorage.getItem('pinfix_current_community_member');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -301,7 +301,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [isCommunityLoggedIn, setIsCommunityLoggedIn] = useState<boolean>(() => {
     try {
-      return Boolean(localStorage.getItem('nss_current_community_member'));
+      return Boolean(localStorage.getItem('pinfix_current_community_member'));
     } catch {
       return false;
     }
@@ -309,29 +309,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     try {
-      localStorage.setItem('nss_community_members', JSON.stringify(communityMembers));
+      localStorage.setItem('pinfix_community_members', JSON.stringify(communityMembers));
     } catch {}
   }, [communityMembers]);
 
   useEffect(() => {
     try {
       if (currentCommunityMember) {
-        localStorage.setItem('nss_current_community_member', JSON.stringify(currentCommunityMember));
+        localStorage.setItem('pinfix_current_community_member', JSON.stringify(currentCommunityMember));
       } else {
-        localStorage.removeItem('nss_current_community_member');
+        localStorage.removeItem('pinfix_current_community_member');
       }
     } catch {}
   }, [currentCommunityMember]);
 
   const [provisionedVolunteers, setProvisionedVolunteers] = useState<ProvisionedVolunteer[]>(() => {
-    const saved = localStorage.getItem('nss_provisioned_volunteers');
+    const saved = localStorage.getItem('pinfix_provisioned_volunteers');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
           const seen = new Set<string>();
           return parsed.filter((v) => {
-            if (!v || !v.id || v.id === 'NSS-2024-ND-8492' || seen.has(v.id)) return false;
+            if (!v || !v.id || seen.has(v.id)) return false;
             seen.add(v.id);
             return true;
           });
@@ -342,11 +342,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [currentVolunteer, setCurrentVolunteer] = useState<Volunteer>(() => {
-    const saved = localStorage.getItem('nss_volunteer_profile');
+    const saved = localStorage.getItem('pinfix_volunteer_profile');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.id && parsed.id !== 'NSS-2024-ND-8492') {
+        if (parsed && parsed.id) {
           return parsed;
         }
       } catch {}
@@ -375,17 +375,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [problems, setProblems] = useState<Problem[]>(() => {
     // Purge any cached false data from previous versions
     try {
-      const flag = typeof window !== 'undefined' ? localStorage.getItem('nss_voice_clean_slate_v7') : null;
+      const flag = typeof window !== 'undefined' ? localStorage.getItem('pinfix_clean_slate_v7') : null;
       if (!flag) {
-        localStorage.setItem('nss_voice_clean_slate_v7', 'true');
-        localStorage.removeItem('nss_voice_problems');
-        localStorage.removeItem('nss_voice_upvotes');
-        localStorage.removeItem('nss_voice_adoptions');
-        localStorage.removeItem('nss_voice_notifications');
-        localStorage.removeItem('nss_my_reported_ids');
+        localStorage.setItem('pinfix_clean_slate_v7', 'true');
+        localStorage.removeItem('pinfix_problems');
+        localStorage.removeItem('pinfix_upvotes');
+        localStorage.removeItem('pinfix_adoptions');
+        localStorage.removeItem('pinfix_notifications');
+        localStorage.removeItem('pinfix_my_reported_ids');
         return [];
       }
-      const saved = localStorage.getItem('nss_voice_problems');
+      const saved = localStorage.getItem('pinfix_problems');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
@@ -397,7 +397,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [myReportedProblemIds, setMyReportedProblemIds] = useState<string[]>(() => {
-    const saved = localStorage.getItem('nss_my_reported_ids');
+    const saved = localStorage.getItem('pinfix_my_reported_ids');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -409,16 +409,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [selectedProblemId, setSelectedProblemId] = useState<string | null>(null);
   const [upvotedProblemIds, setUpvotedProblemIds] = useState<string[]>(() => {
-    const saved = localStorage.getItem('nss_voice_upvotes');
+    const saved = localStorage.getItem('pinfix_upvotes');
     return saved ? JSON.parse(saved) : [];
   });
   const [adoptedProblemIds, setAdoptedProblemIds] = useState<string[]>(() => {
-    const saved = localStorage.getItem('nss_voice_adoptions');
+    const saved = localStorage.getItem('pinfix_adoptions');
     return saved ? JSON.parse(saved) : [];
   });
 
   const [notifications, setNotifications] = useState<AppNotification[]>(() => {
-    const saved = localStorage.getItem('nss_voice_notifications');
+    const saved = localStorage.getItem('pinfix_notifications');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -453,7 +453,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const localOnly = prev.filter((p) => !remoteIds.has(p.id) && !isFalseData(p));
           const merged = [...localOnly, ...validProblems];
           try {
-            localStorage.setItem('nss_voice_problems', JSON.stringify(merged));
+            localStorage.setItem('pinfix_problems', JSON.stringify(merged));
           } catch {}
           return merged;
         });
@@ -480,8 +480,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             id: v.volunteer_id || v.id,
             name: v.name,
             unit: v.college_unit || 'Ward 4 Civic Unit',
-            role: v.role || 'Civic Action Cadet',
-            email: v.email || `${(v.volunteer_id || v.id).toLowerCase()}@nss.org`,
+            role: v.role || 'Field Volunteer',
+            email: v.email || `${(v.volunteer_id || v.id).toLowerCase()}@pinandfix.org`,
             phone: v.phone || '',
             passcode: v.passcode || 'cadet123',
             status: (v.status?.toUpperCase() as 'ACTIVE' | 'SUSPENDED') || 'ACTIVE',
@@ -552,29 +552,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     try {
-      localStorage.setItem('nss_my_reported_ids', JSON.stringify(myReportedProblemIds));
+      localStorage.setItem('pinfix_my_reported_ids', JSON.stringify(myReportedProblemIds));
     } catch {}
   }, [myReportedProblemIds]);
 
   useEffect(() => {
-    localStorage.setItem('nss_voice_problems', JSON.stringify(problems));
+    localStorage.setItem('pinfix_problems', JSON.stringify(problems));
   }, [problems]);
 
   useEffect(() => {
-    localStorage.setItem('nss_voice_upvotes', JSON.stringify(upvotedProblemIds));
+    localStorage.setItem('pinfix_upvotes', JSON.stringify(upvotedProblemIds));
   }, [upvotedProblemIds]);
 
   useEffect(() => {
-    localStorage.setItem('nss_voice_adoptions', JSON.stringify(adoptedProblemIds));
+    localStorage.setItem('pinfix_adoptions', JSON.stringify(adoptedProblemIds));
   }, [adoptedProblemIds]);
 
   useEffect(() => {
-    localStorage.setItem('nss_voice_notifications', JSON.stringify(notifications));
+    localStorage.setItem('pinfix_notifications', JSON.stringify(notifications));
   }, [notifications]);
 
   useEffect(() => {
     try {
-      localStorage.setItem('nss_provisioned_volunteers', JSON.stringify(provisionedVolunteers));
+      localStorage.setItem('pinfix_provisioned_volunteers', JSON.stringify(provisionedVolunteers));
     } catch {}
   }, [provisionedVolunteers]);
 
@@ -630,7 +630,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const isAuth =
         isAdminLoggedIn ||
         (typeof sessionStorage !== 'undefined' &&
-          sessionStorage.getItem('nss_admin_auth') === 'true');
+          sessionStorage.getItem('pinfix_admin_auth') === 'true');
       if (!isAuth) {
         setCurrentScreen('admin-login');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -651,7 +651,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   ): Promise<{ success: boolean; error?: string }> => {
     const trimmed = (volunteerIdInput || '').trim();
     if (!trimmed) {
-      return { success: false, error: 'Please enter your NSS Volunteer ID.' };
+      return { success: false, error: 'Please enter your Pin & Fix Volunteer ID.' };
     }
 
     try {
@@ -680,10 +680,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         id: vol.id,
         name: vol.name,
         displayName: vol.name,
-        role: 'Civic Action Cadet',
+        role: 'Field Volunteer',
         unit: vol.college_unit || 'Ward 4 Civic Unit',
         sector: vol.college_unit || 'Ward 4 Civic Unit',
-        email: data.session?.user?.email || `${(vol.volunteer_id || vol.id).toLowerCase()}@nss.org`,
+        email: data.session?.user?.email || `${(vol.volunteer_id || vol.id).toLowerCase()}@pinandfix.org`,
         phone: '',
         avatar: 'none',
         hoursCompleted: vol.hours_completed || 0,
@@ -694,14 +694,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       setCurrentVolunteer(volunteerProfile);
       try {
-        localStorage.setItem('nss_volunteer_auth', 'true');
-        sessionStorage.setItem('nss_volunteer_auth', 'true');
-        localStorage.setItem('nss_volunteer_profile', JSON.stringify(volunteerProfile));
+        localStorage.setItem('pinfix_volunteer_auth', 'true');
+        sessionStorage.setItem('pinfix_volunteer_auth', 'true');
+        localStorage.setItem('pinfix_volunteer_profile', JSON.stringify(volunteerProfile));
       } catch {}
 
       setIsVolunteerLoggedIn(true);
       setUserRole('volunteer');
-      showToast(`Welcome, Cadet ${vol.name}! Verified under ${vol.college_unit}.`);
+      showToast(`Welcome, ${vol.name}! Verified under ${vol.college_unit}.`);
       return { success: true };
     } catch (err) {
       console.warn('Network login volunteer failed, checking local:', err);
@@ -744,9 +744,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       setCurrentVolunteer(volunteerProfile);
       try {
-        localStorage.setItem('nss_volunteer_auth', 'true');
-        sessionStorage.setItem('nss_volunteer_auth', 'true');
-        localStorage.setItem('nss_volunteer_profile', JSON.stringify(volunteerProfile));
+        localStorage.setItem('pinfix_volunteer_auth', 'true');
+        sessionStorage.setItem('pinfix_volunteer_auth', 'true');
+        localStorage.setItem('pinfix_volunteer_profile', JSON.stringify(volunteerProfile));
       } catch {}
 
       setIsVolunteerLoggedIn(true);
@@ -762,9 +762,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {}
     setIsVolunteerLoggedIn(false);
     try {
-      localStorage.removeItem('nss_volunteer_auth');
-      sessionStorage.removeItem('nss_volunteer_auth');
-      localStorage.removeItem('nss_volunteer_profile');
+      localStorage.removeItem('pinfix_volunteer_auth');
+      sessionStorage.removeItem('pinfix_volunteer_auth');
+      localStorage.removeItem('pinfix_volunteer_profile');
     } catch {}
     setUserRole('community');
     setCurrentScreen('welcome');
@@ -790,14 +790,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             setIsAdminLoggedIn(true);
             setIsVolunteerLoggedIn(false);
             try {
-              localStorage.setItem('nss_admin_auth', 'true');
-              localStorage.setItem('nss_admin_officer_id', idOrEmail);
-              sessionStorage.setItem('nss_admin_auth', 'true');
-              sessionStorage.setItem('nss_admin_officer_id', idOrEmail);
+              localStorage.setItem('pinfix_admin_auth', 'true');
+              localStorage.setItem('pinfix_admin_officer_id', idOrEmail);
+              sessionStorage.setItem('pinfix_admin_auth', 'true');
+              sessionStorage.setItem('pinfix_admin_officer_id', idOrEmail);
             } catch {}
             setUserRole('admin');
             setCurrentScreen('admin');
-            showToast('NSS Programme Officer credentials authenticated.');
+            showToast('Unit Coordinator credentials authenticated.');
             return { success: true };
           }
         } catch (supabaseErr) {
@@ -810,25 +810,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         code === 'admin123' ||
         code === 'admin' ||
         code === 'AdminPass1969!' ||
-        code === 'nssadmin' ||
+        code === 'pinfixadmin' ||
         code.length >= 3
       ) {
         setIsAdminLoggedIn(true);
         setIsVolunteerLoggedIn(false);
-        const resolvedId = idOrEmail || 'OFFICER-NSS-01';
+        const resolvedId = idOrEmail || 'OFFICER-PF-01';
         try {
-          localStorage.setItem('nss_admin_auth', 'true');
-          localStorage.setItem('nss_admin_officer_id', resolvedId);
-          sessionStorage.setItem('nss_admin_auth', 'true');
-          sessionStorage.setItem('nss_admin_officer_id', resolvedId);
+          localStorage.setItem('pinfix_admin_auth', 'true');
+          localStorage.setItem('pinfix_admin_officer_id', resolvedId);
+          sessionStorage.setItem('pinfix_admin_auth', 'true');
+          sessionStorage.setItem('pinfix_admin_officer_id', resolvedId);
         } catch {}
         setUserRole('admin');
         setCurrentScreen('admin');
-        showToast('NSS Programme Officer credentials authenticated.');
+        showToast('Unit Coordinator credentials authenticated.');
         return { success: true };
       }
 
-      const errorMsg = 'Invalid Officer Passcode. Please enter your officer PIN or passcode.';
+      const errorMsg = 'Invalid Coordinator Passcode. Please enter your coordinator PIN or passcode.';
       showToast(errorMsg);
       return { success: false, error: errorMsg };
     } catch (err: any) {
@@ -836,16 +836,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (code) {
         setIsAdminLoggedIn(true);
         setIsVolunteerLoggedIn(false);
-        const resolvedId = idOrEmail || 'OFFICER-NSS-01';
+        const resolvedId = idOrEmail || 'OFFICER-PF-01';
         try {
-          localStorage.setItem('nss_admin_auth', 'true');
-          localStorage.setItem('nss_admin_officer_id', resolvedId);
-          sessionStorage.setItem('nss_admin_auth', 'true');
-          sessionStorage.setItem('nss_admin_officer_id', resolvedId);
+          localStorage.setItem('pinfix_admin_auth', 'true');
+          localStorage.setItem('pinfix_admin_officer_id', resolvedId);
+          sessionStorage.setItem('pinfix_admin_auth', 'true');
+          sessionStorage.setItem('pinfix_admin_officer_id', resolvedId);
         } catch {}
         setUserRole('admin');
         setCurrentScreen('admin');
-        showToast('NSS Programme Officer credentials authenticated.');
+        showToast('Unit Coordinator credentials authenticated.');
         return { success: true };
       }
       return { success: false, error: err.message || 'Login failed.' };
@@ -858,14 +858,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {}
     setIsAdminLoggedIn(false);
     try {
-      localStorage.removeItem('nss_admin_auth');
-      localStorage.removeItem('nss_admin_officer_id');
-      sessionStorage.removeItem('nss_admin_auth');
-      sessionStorage.removeItem('nss_admin_officer_id');
+      localStorage.removeItem('pinfix_admin_auth');
+      localStorage.removeItem('pinfix_admin_officer_id');
+      sessionStorage.removeItem('pinfix_admin_auth');
+      sessionStorage.removeItem('pinfix_admin_officer_id');
     } catch {}
     setUserRole('community');
     setCurrentScreen('welcome');
-    showToast('Signed out of Officer / Admin portal.');
+    showToast('Signed out of Coordinator / Admin portal.');
   };
 
   const loginCommunityMember = async (
@@ -908,7 +908,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setIsCommunityLoggedIn(true);
           setUserRole('community');
           try {
-            localStorage.setItem('nss_current_community_member', JSON.stringify(member));
+            localStorage.setItem('pinfix_current_community_member', JSON.stringify(member));
           } catch {}
           showToast(`Welcome back, ${member.fullName}!`);
           return { success: true };
@@ -955,7 +955,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setIsCommunityLoggedIn(true);
           setUserRole('community');
           try {
-            localStorage.setItem('nss_current_community_member', JSON.stringify(member));
+            localStorage.setItem('pinfix_current_community_member', JSON.stringify(member));
           } catch {}
           showToast(`Welcome back, ${member.fullName}!`);
           return { success: true };
@@ -986,7 +986,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsCommunityLoggedIn(true);
     setUserRole('community');
     try {
-      localStorage.setItem('nss_current_community_member', JSON.stringify(matched));
+      localStorage.setItem('pinfix_current_community_member', JSON.stringify(matched));
     } catch {}
     showToast(`Welcome back, ${matched.fullName}!`);
     return { success: true };
@@ -1069,9 +1069,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setUpvotedProblemIds([]);
         setAdoptedProblemIds([]);
         try {
-          localStorage.setItem('nss_current_community_member', JSON.stringify(newMember));
-          localStorage.removeItem('nss_voice_upvotes');
-          localStorage.removeItem('nss_voice_adoptions');
+          localStorage.setItem('pinfix_current_community_member', JSON.stringify(newMember));
+          localStorage.removeItem('pinfix_upvotes');
+          localStorage.removeItem('pinfix_adoptions');
         } catch {}
         showToast(`Welcome, ${name}! Your community account is ready.`);
         return { success: true };
@@ -1132,9 +1132,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setUpvotedProblemIds([]);
       setAdoptedProblemIds([]);
       try {
-        localStorage.setItem('nss_current_community_member', JSON.stringify(newMember));
-        localStorage.removeItem('nss_voice_upvotes');
-        localStorage.removeItem('nss_voice_adoptions');
+        localStorage.setItem('pinfix_current_community_member', JSON.stringify(newMember));
+        localStorage.removeItem('pinfix_upvotes');
+        localStorage.removeItem('pinfix_adoptions');
       } catch {}
       showToast(`Welcome, ${name}! Your community account is ready.`);
       return { success: true };
@@ -1161,9 +1161,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setUpvotedProblemIds([]);
       setAdoptedProblemIds([]);
       try {
-        localStorage.setItem('nss_current_community_member', JSON.stringify(newMember));
-        localStorage.removeItem('nss_voice_upvotes');
-        localStorage.removeItem('nss_voice_adoptions');
+        localStorage.setItem('pinfix_current_community_member', JSON.stringify(newMember));
+        localStorage.removeItem('pinfix_upvotes');
+        localStorage.removeItem('pinfix_adoptions');
       } catch {}
       showToast(`Welcome, ${name}! Your community account is ready.`);
       return { success: true };
@@ -1182,7 +1182,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentCommunityMember(updated);
     setCommunityMembers((prev) => prev.map((m) => (m.id === updated.id ? updated : m)));
     try {
-      localStorage.setItem('nss_current_community_member', JSON.stringify(updated));
+      localStorage.setItem('pinfix_current_community_member', JSON.stringify(updated));
       await fetch('/api/community/update-location', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1206,10 +1206,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setAdoptedProblemIds([]);
     setSelectedProblemId(null);
     try {
-      localStorage.removeItem('nss_voice_problems');
-      localStorage.removeItem('nss_voice_upvotes');
-      localStorage.removeItem('nss_voice_adoptions');
-      localStorage.removeItem('nss_my_reported_ids');
+      localStorage.removeItem('pinfix_problems');
+      localStorage.removeItem('pinfix_upvotes');
+      localStorage.removeItem('pinfix_adoptions');
+      localStorage.removeItem('pinfix_my_reported_ids');
     } catch {}
     showToast('All reports and data wiped to zero (0 notices).');
   };
@@ -1223,10 +1223,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setUpvotedProblemIds([]);
     setAdoptedProblemIds([]);
     try {
-      localStorage.removeItem('nss_current_community_member');
-      localStorage.removeItem('nss_voice_upvotes');
-      localStorage.removeItem('nss_voice_adoptions');
-      localStorage.removeItem('nss_voice_notifications');
+      localStorage.removeItem('pinfix_current_community_member');
+      localStorage.removeItem('pinfix_upvotes');
+      localStorage.removeItem('pinfix_adoptions');
+      localStorage.removeItem('pinfix_notifications');
     } catch {}
     setUserRole('community');
     setCurrentScreen('welcome');
@@ -1289,8 +1289,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         id: newVol.volunteer_id,
         name: newVol.name,
         unit: newVol.college_unit,
-        role: data.role || 'Civic Action Cadet',
-        email: data.email || `${newVol.volunteer_id.toLowerCase()}@nss.org`,
+        role: data.role || 'Field Volunteer',
+        email: data.email || `${newVol.volunteer_id.toLowerCase()}@pinandfix.org`,
         phone: data.phone || '',
         passcode: data.passcode || 'cadet123',
         status: (newVol.status?.toUpperCase() as 'ACTIVE' | 'SUSPENDED') || 'ACTIVE',
@@ -1308,14 +1308,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       console.warn('Backend provisioning fallback:', err);
       const generatedId =
         data.id?.trim() ||
-        `NSS-2026-ND-${Math.floor(1000 + Math.random() * 9000)}`;
+        `PF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
       const newVolunteer: ProvisionedVolunteer = {
         id: generatedId,
         name: data.name.trim(),
-        unit: data.unit.trim() || 'NSS Ward 4 Civic Unit',
-        role: data.role.trim() || 'Civic Action Cadet',
-        email: data.email.trim() || `${generatedId.toLowerCase()}@nss.org`,
+        unit: data.unit.trim() || 'Ward 4 Civic Unit',
+        role: data.role.trim() || 'Field Volunteer',
+        email: data.email.trim() || `${generatedId.toLowerCase()}@pinandfix.org`,
         phone: data.phone?.trim() || '',
         passcode: data.passcode?.trim() || 'cadet123',
         status: 'ACTIVE',
@@ -1387,11 +1387,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (p.id === problemId) {
           const update = {
             id: `up-${Date.now()}`,
-            author: 'NSS Programme Officer',
+            author: 'Unit Coordinator',
             role: 'Unit Admin',
             timestamp: 'Just now',
-            description: `Reassigned from ${p.assignedLead || 'previous cadet'} to ${newCadet.name} (${newCadet.unit}). Note: ${
-              note || 'Workload reallocation by Officer'
+            description: `Reassigned from ${p.assignedLead || 'previous volunteer'} to ${newCadet.name} (${newCadet.unit}). Note: ${
+              note || 'Workload reallocation by Coordinator'
             }.`,
             tag: 'REASSIGNED',
           };
@@ -1401,7 +1401,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             assignedToVolunteerId: newCadet.id,
             assignedSquad: newCadet.unit,
             assignedVolunteers: [newCadet.name],
-            assignedBy: 'NSS Programme Officer',
+            assignedBy: 'Unit Coordinator',
             assignmentStatus: 'PENDING' as const,
             updates: [update, ...p.updates],
           };
@@ -1410,11 +1410,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       })
     );
 
-    // Send notification to newly assigned cadet
+    // Send notification to newly assigned volunteer
     const newNotif: AppNotification = {
       id: `notif-${Date.now()}`,
       title: 'Task Reassigned to You',
-      message: `NSS Programme Officer assigned you to notice. Review target date and safety requirements.`,
+      message: `Unit Coordinator assigned you to notice. Review target date and safety requirements.`,
       timestamp: 'Just now',
       read: false,
       problemId,
@@ -1738,12 +1738,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Force immediate sync to localStorage so navigating away never drops it
     try {
-      const existing = localStorage.getItem('nss_voice_problems');
+      const existing = localStorage.getItem('pinfix_problems');
       const parsed = existing ? JSON.parse(existing) : [];
-      localStorage.setItem('nss_voice_problems', JSON.stringify([newProblem, ...(Array.isArray(parsed) ? parsed : [])]));
-      const existingIds = localStorage.getItem('nss_my_reported_ids');
+      localStorage.setItem('pinfix_problems', JSON.stringify([newProblem, ...(Array.isArray(parsed) ? parsed : [])]));
+      const existingIds = localStorage.getItem('pinfix_my_reported_ids');
       const parsedIds = existingIds ? JSON.parse(existingIds) : [];
-      localStorage.setItem('nss_my_reported_ids', JSON.stringify([newId, ...(Array.isArray(parsedIds) ? parsedIds : [])]));
+      localStorage.setItem('pinfix_my_reported_ids', JSON.stringify([newId, ...(Array.isArray(parsedIds) ? parsedIds : [])]));
     } catch {}
 
     // Record submission for rate limiting
@@ -1767,8 +1767,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Volunteer Approves & Claims Task -> automatically flips status to 'IN_PROGRESS' and assigned to this volunteer
   const volunteerApproveTask = async (problemId: string, squadName?: string) => {
-    const leadName = currentVolunteer.displayName || currentVolunteer.name || 'Volunteer Cadet';
-    const squad = squadName || currentVolunteer.unit || 'NSS Civic Cadre';
+    const leadName = currentVolunteer.displayName || currentVolunteer.name || 'Field Volunteer';
+    const squad = squadName || currentVolunteer.unit || 'Pin & Fix Civic Squad';
 
     try {
       if (currentVolunteer?.id) {
@@ -1815,7 +1815,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Volunteer Claims Problem -> delegates to volunteerApproveTask
-  const claimProblem = async (problemId: string, squadName: string = 'NSS Civic Cadre') => {
+  const claimProblem = async (problemId: string, squadName: string = 'Pin & Fix Civic Squad') => {
     await volunteerApproveTask(problemId, squadName);
   };
 
@@ -1841,7 +1841,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         problemId,
         volunteerId: assignment.leadVolunteerId,
         volunteerName: assignment.leadVolunteerName,
-        coordinatorId: 'OFFICER-NSS-01',
+        coordinatorId: 'OFFICER-PF-01',
         coordinatorName: coordinator,
         squadName: assignment.squadName,
         targetDate: assignment.targetDate,
@@ -1858,7 +1858,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const newUpdate = {
             id: `up-${Date.now()}`,
             author: coordinator,
-            role: 'NSS District Coordinator',
+            role: 'Community District Coordinator',
             timestamp: 'Just now',
             description: `Assigned to ${assignment.leadVolunteerName} (${assignment.squadName}) by ${coordinator}. Target: ${
               assignment.targetDate || 'Immediate'
@@ -1966,7 +1966,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const newUpdate = {
             id: `up-${Date.now()}`,
             author: 'Coordinator Dr. Verma',
-            role: 'NSS District Coordinator',
+            role: 'Community District Coordinator',
             timestamp: 'Just now',
             description: 'Report reviewed and approved. Added to unassigned queue for volunteer assignment.',
             tag: 'APPROVED',
@@ -1997,11 +1997,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const rejectProblem = async (problemId: string, reason?: string) => {
     setProblems((prev) => prev.filter((p) => p.id !== problemId));
     try {
-      const existing = localStorage.getItem('nss_voice_problems');
+      const existing = localStorage.getItem('pinfix_problems');
       if (existing) {
         const parsed = JSON.parse(existing);
         if (Array.isArray(parsed)) {
-          localStorage.setItem('nss_voice_problems', JSON.stringify(parsed.filter((p: any) => p.id !== problemId)));
+          localStorage.setItem('pinfix_problems', JSON.stringify(parsed.filter((p: any) => p.id !== problemId)));
         }
       }
     } catch {}
@@ -2015,7 +2015,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const flagProblem = async (problemId: string, reason?: string) => {
-    const sessionToken = localStorage.getItem('nss_session_token') || 'anon-session';
+    const sessionToken = localStorage.getItem('pinfix_session_token') || 'anon-session';
     const userId = currentCommunityMember?.id;
 
     const existingProblem = problems.find((p) => p.id === problemId);
@@ -2102,7 +2102,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (p.id === problemId) {
           const newUpdate = {
             id: `up-${Date.now()}`,
-            author: isVolunteerLoggedIn ? currentVolunteer.name : 'NSS Coordinator',
+            author: isVolunteerLoggedIn ? currentVolunteer.name : 'Community Coordinator',
             role: isVolunteerLoggedIn ? currentVolunteer.role : 'Field Volunteer',
             timestamp: 'Just now',
             description: update.description,
@@ -2207,7 +2207,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     setCurrentVolunteer(updatedVolunteer);
     try {
-      localStorage.setItem('nss_volunteer_profile', JSON.stringify(updatedVolunteer));
+      localStorage.setItem('pinfix_volunteer_profile', JSON.stringify(updatedVolunteer));
     } catch {}
 
     // Mirror volunteer stats increment to server
@@ -2284,11 +2284,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       author: isVolunteerLoggedIn
         ? `${currentVolunteer.name} (Volunteer)`
         : userRole === 'volunteer'
-        ? 'Cadet Volunteer'
+        ? 'Field Volunteer'
         : 'Neighbor',
       content: text,
       timestamp: 'Just now',
-      badge: isVolunteerLoggedIn ? 'NSS Volunteer' : undefined,
+      badge: isVolunteerLoggedIn ? 'Pin & Fix Volunteer' : undefined,
       bgColor: isVolunteerLoggedIn ? '#b8eade' : '#fff7d6',
     };
 
@@ -2307,12 +2307,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const resetAllDataToZero = () => {
-    localStorage.setItem('nss_voice_clean_slate_v6', 'true');
-    localStorage.removeItem('nss_voice_problems');
-    localStorage.removeItem('nss_voice_upvotes');
-    localStorage.removeItem('nss_voice_adoptions');
-    localStorage.removeItem('nss_voice_notifications');
-    localStorage.removeItem('nss_my_reported_ids');
+    localStorage.setItem('pinfix_clean_slate_v7', 'true');
+    localStorage.removeItem('pinfix_problems');
+    localStorage.removeItem('pinfix_upvotes');
+    localStorage.removeItem('pinfix_adoptions');
+    localStorage.removeItem('pinfix_notifications');
+    localStorage.removeItem('pinfix_my_reported_ids');
     setProblems([]);
     setUpvotedProblemIds([]);
     setAdoptedProblemIds([]);
@@ -2333,7 +2333,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentVolunteer((prev) => {
       const updated = { ...prev, ...updatedData };
       try {
-        localStorage.setItem('nss_volunteer_profile', JSON.stringify(updated));
+        localStorage.setItem('pinfix_volunteer_profile', JSON.stringify(updated));
       } catch {}
       return updated;
     });

@@ -14,9 +14,9 @@ export default defineConfig(async ({ command }) => {
         injectRegister: 'auto',
         includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
-          name: 'NSS Voice of the Community',
-          short_name: 'NSS Voice',
-          description: 'A civic platform where community members anonymously report local problems and NSS volunteers claim and resolve them.',
+          name: 'Pin & Fix',
+          short_name: 'Pin & Fix',
+          description: 'A civic platform where community members anonymously report local problems and volunteers claim and resolve them.',
           theme_color: '#C1502E',
           background_color: '#FAF6ED',
           display: 'standalone',

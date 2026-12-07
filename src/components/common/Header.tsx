@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from './BrandLogo';
 import { VolunteerAvatar } from './VolunteerAvatar';
 import { ArrowLeft, ShieldCheck, LogOut, Bell, Check, ExternalLink, LogIn, Users, Search } from 'lucide-react';
 import { formatRelativeTime } from '../../utils/dateUtils';
@@ -65,7 +65,7 @@ export const Header: React.FC = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#FFFDF8] border-b-2 border-[#E3D4BE] shadow-[0_2px_8px_rgba(31,27,23,0.06)] px-2.5 sm:px-6 lg:px-8 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-4 min-w-0">
-        {/* Left: Back button or NSS Seal */}
+        {/* Left: Back button or Pin & Fix Emblem */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
           {canGoBack ? (
             <button
@@ -78,13 +78,12 @@ export const Header: React.FC = () => {
           ) : (
             <button
               onClick={() => navigateTo('about')}
-              title="About Us"
-              aria-label="About Us"
+              title="About Pin & Fix"
+              aria-label="About Pin & Fix"
               className="touch-target w-8 h-8 sm:w-10 sm:h-10 group cursor-pointer flex items-center justify-center shrink-0"
             >
-              <img
-                src={NSS_SEAL_URL}
-                alt="NSS Emblem"
+              <BrandLogo
+                alt="Pin & Fix Logo"
                 className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full object-cover border-1.5 shadow-xs ${userRole === 'admin' ? 'border-[#1D4ED8]' : userRole === 'volunteer' ? 'border-[#1B4B43]' : 'border-[#A03818]'}`}
               />
             </button>
@@ -96,14 +95,14 @@ export const Header: React.FC = () => {
           >
             <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
               <span className={`font-['Epilogue'] font-black text-sm sm:text-base leading-tight tracking-tight text-[#1F1B17] transition-colors shrink-0 ${userRole === 'admin' ? 'group-hover:text-[#1D4ED8]' : userRole === 'volunteer' ? 'group-hover:text-[#1B4B43]' : 'group-hover:text-[#A03818]'}`}>
-                NSS Voice
+                Pin &amp; Fix
               </span>
               <span className={`text-[9px] sm:text-[10px] font-['Epilogue'] font-bold tracking-wider px-1.5 py-0.2 rounded text-white uppercase shrink-0 hidden xs:inline-block ${userRole === 'admin' ? 'bg-[#1D4ED8]' : userRole === 'volunteer' ? 'bg-[#1B4B43]' : 'bg-[#A03818]'}`}>
                 Noticeboard
               </span>
             </div>
             <p className="text-[10px] font-sans font-medium text-[#7C695E] leading-none mt-0.5 truncate hidden sm:block">
-              Community • NSS Volunteers
+              Community • Action Volunteers
             </p>
           </button>
         </div>
@@ -151,7 +150,7 @@ export const Header: React.FC = () => {
             onClick={() => navigateTo('about')}
             className={`hover:text-[#A03818] transition-colors cursor-pointer ${currentScreen === 'about' ? 'text-[#A03818] underline underline-offset-4' : ''}`}
           >
-            About NSS
+            About
           </button>
         </div>
 

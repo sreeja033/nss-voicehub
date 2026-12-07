@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import { PRE_GENERATED_AVATAR_ICONS, isNoPicture } from '../../data/avatarIcons';
 import { VolunteerAvatar } from '../common/VolunteerAvatar';
 import { Pushpin } from '../common/Pushpin';
@@ -113,8 +113,8 @@ export const VolunteerProfileScreen: React.FC = () => {
       name: name.trim(),
       displayName: displayName.trim() || name.trim(),
       bio: bio.trim(),
-      role: role.trim() || 'NSS Volunteer',
-      unit: unit.trim() || 'NSS Civic Unit',
+      role: role.trim() || 'Civic Action Volunteer',
+      unit: unit.trim() || 'Community Civic Unit',
       sector: sector.trim() || 'Civic Unit Zone',
       id: cadetId.trim() || currentVolunteer.id,
       email: email.trim(),
@@ -134,7 +134,7 @@ export const VolunteerProfileScreen: React.FC = () => {
 
   return (
     <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 space-y-5">
-      {/* Official NSS Cadet ID Card */}
+      {/* Official Pin & Fix Volunteer ID Card */}
       <div className="relative w-[calc(100%-4px)] mx-auto bg-[#FFFDF8] border-3 border-[#38665E] rounded-2xl p-4 sm:p-5 shadow-[0_6px_20px_rgba(43,38,34,0.1)] rotate-0 sm:-rotate-0.5 mt-4 max-w-full">
         {/* Brass Pushpin */}
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
@@ -151,14 +151,13 @@ export const VolunteerProfileScreen: React.FC = () => {
         {/* Card Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#B8EADE] pb-3 pt-3 sm:pt-3.5">
           <div className="flex items-center gap-2.5">
-            <img
-              src={NSS_SEAL_URL}
-              alt="NSS Emblem"
+            <BrandLogo
+              alt="Pin & Fix Emblem"
               className="w-10 h-10 rounded-full border border-[#38665E]"
             />
             <div>
               <div className="font-['Epilogue'] font-black text-xs text-[#1B4B43] tracking-wider uppercase">
-                National Service Scheme
+                Pin &amp; Fix
               </div>
               <div className="text-[10px] font-mono text-[#57423C]">
                 Volunteer Card
@@ -454,19 +453,19 @@ export const VolunteerProfileScreen: React.FC = () => {
                       type="text"
                       value={role || ''}
                       onChange={(e) => setRole(e.target.value)}
-                      placeholder="e.g. NSS Lead Cadet"
+                      placeholder="e.g. Field Squad Lead"
                       className="w-full px-3 py-2 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] focus:border-[#38665E] focus:outline-hidden font-medium"
                     />
                   </div>
                   <div>
                     <label className="block font-bold text-[#1F1B17] mb-1">
-                      Cadet ID / Roll No
+                      Volunteer ID / Roll No
                     </label>
                     <input
                       type="text"
                       value={cadetId || ''}
                       onChange={(e) => setCadetId(e.target.value)}
-                      placeholder="e.g. NSS-2024-ND-8492"
+                      placeholder="e.g. PF-2026-9901"
                       className="w-full px-3 py-2 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] focus:border-[#38665E] focus:outline-hidden font-mono font-medium"
                     />
                   </div>
@@ -476,7 +475,7 @@ export const VolunteerProfileScreen: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block font-bold text-[#1F1B17] mb-1">
-                      NSS College Unit
+                      Volunteer Civic Unit
                     </label>
                     <div className="relative">
                       <Building className="w-3.5 h-3.5 text-[#7C695E] absolute left-3 top-3" />
@@ -484,7 +483,7 @@ export const VolunteerProfileScreen: React.FC = () => {
                         type="text"
                         value={unit || ''}
                         onChange={(e) => setUnit(e.target.value)}
-                        placeholder="e.g. NSS Ward 4 Civic Unit"
+                        placeholder="e.g. Ward 4 Civic Unit"
                         className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] focus:border-[#38665E] focus:outline-hidden font-medium"
                       />
                     </div>
@@ -533,7 +532,7 @@ export const VolunteerProfileScreen: React.FC = () => {
                         type="email"
                         value={email || ''}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="cadet@nss.org"
+                        placeholder="volunteer@pinandfix.org"
                         className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] focus:border-[#38665E] focus:outline-hidden font-medium"
                       />
                     </div>
@@ -563,13 +562,13 @@ export const VolunteerProfileScreen: React.FC = () => {
         </div>
       )}
 
-      {/* NSS Certificate Progress */}
+      {/* Service Certificate Progress */}
       <div className="bg-[#FFFDF8] border-2 border-[#B8EADE] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-[#B8EADE] pb-2">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-[#1B4B43]" />
             <h2 className="font-['Epilogue'] font-bold text-sm text-[#1F1B17]">
-              NSS 'B' Certificate Progress
+              Service Certificate Progress
             </h2>
           </div>
           <span className="text-xs font-mono font-bold text-[#1B4B43]">
@@ -585,7 +584,7 @@ export const VolunteerProfileScreen: React.FC = () => {
         </div>
 
         <p className="text-[11px] text-[#7C695E]">
-          Complete 120 hours of approved civic action to earn your University NSS Special Service Certificate.
+          Complete 120 hours of approved civic action to earn your Pin &amp; Fix Special Service Certificate.
         </p>
       </div>
 

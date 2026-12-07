@@ -116,7 +116,7 @@ export const AnalyticsScreen: React.FC = () => {
 
         <div className="text-center pt-3 sm:pt-4">
           <span className="text-[10px] font-['Epilogue'] font-black tracking-widest text-[#1B4B43] uppercase">
-            NSS Volunteer Operations
+            Pin &amp; Fix Volunteer Operations
           </span>
           <h1 className="font-['Epilogue'] font-black text-2xl text-[#1F1B17] tracking-tight">
             Volunteer &amp; Civic Stats
@@ -191,7 +191,7 @@ export const AnalyticsScreen: React.FC = () => {
         </div>
 
         <p className="text-xs text-[#57423C]">
-          Live workload distribution across active NSS volunteers showing active missions and verified resolutions.
+          Live workload distribution across active Pin &amp; Fix volunteers showing active missions and verified resolutions.
         </p>
 
         <div className="space-y-2.5 pt-1">

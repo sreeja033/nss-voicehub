@@ -193,7 +193,7 @@ export const VolunteerDashboardScreen: React.FC = () => {
           <div className="p-4 bg-[#FFFDF8] border-2 border-dashed border-[#DEC0B8] rounded-xl text-center space-y-1 text-xs text-[#7C695E]">
             <p className="font-semibold text-[#1F1B17]">No active tasks assigned right now.</p>
             <p className="text-[11px]">
-              All civic tasks are assigned by the NSS Programme Officer / Unit Admin. When a task is assigned to you, it will appear here.
+              All civic tasks are assigned by the Unit Coordinator / Admin. When a task is assigned to you, it will appear here.
             </p>
           </div>
         ) : (
@@ -224,7 +224,7 @@ export const VolunteerDashboardScreen: React.FC = () => {
                     <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B4B43] bg-[#B8EADE] border border-[#38665E]/30 px-2.5 py-0.5 rounded-full shadow-2xs">
                       <UserCheck className="w-3 h-3 text-[#1B4B43]" />
                       <span>
-                        Assigned by <strong>{problem.assignedBy || 'NSS Programme Officer'}</strong>
+                        Assigned by <strong>{problem.assignedBy || 'Unit Coordinator'}</strong>
                       </span>
                     </div>
                   </div>
@@ -470,7 +470,7 @@ export const VolunteerDashboardScreen: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <RubberStamp status="IN_PROGRESS" size="sm" />
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#B8EADE] text-[#1B4B43] font-bold">
-                      Assigned by {problem.assignedBy || 'NSS Programme Officer'}
+                      Assigned by {problem.assignedBy || 'Unit Coordinator'}
                     </span>
                   </div>
                   <span className="text-xs font-mono font-bold text-[#1B4B43]">

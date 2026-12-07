@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import { Pushpin } from '../common/Pushpin';
 import { WashiTape } from '../common/WashiTape';
 import {
@@ -21,7 +21,7 @@ export const AboutTrustScreen: React.FC = () => {
 
   return (
     <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 space-y-5 min-w-0">
-      {/* Top Pinned Card: NSS Mandate */}
+      {/* Top Pinned Card: Pin & Fix Mandate */}
       <div className="relative w-[calc(100%-4px)] mx-auto bg-[#FFFDF8] border-2 border-[#DEC0B8] rounded-2xl p-4 shadow-[0_4px_14px_rgba(43,38,34,0.07)] rotate-0 sm:-rotate-0.5 mt-4 max-w-full">
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
           <Pushpin color="rust" size="lg" />
@@ -35,25 +35,24 @@ export const AboutTrustScreen: React.FC = () => {
 
         <div className="flex flex-col items-center text-center pt-3 sm:pt-4">
           <div className="w-16 h-16 rounded-full p-1 bg-[#FFFDF8] border-2 border-[#A03818] shadow-sm mb-2">
-            <img
-              src={NSS_SEAL_URL}
-              alt="National Service Scheme Seal"
+            <BrandLogo
+              alt="Pin & Fix Logo"
               className="w-full h-full rounded-full object-cover"
             />
           </div>
 
           <span className="font-['Caveat'] text-xl text-[#A03818] font-bold block -rotate-2">
-            Motto: "Not Me But You"
+            Motto: "Pin It. Fix It. Verify."
           </span>
           <h1 className="font-['Epilogue'] font-black text-2xl text-[#1F1B17] tracking-tight mt-0.5">
-            National Service Scheme
+            Pin &amp; Fix
           </h1>
           <p className="text-xs text-[#57423C] font-semibold uppercase tracking-wider mt-0.5">
-            Student volunteers helping local neighborhoods
+            Community volunteers helping local neighborhoods
           </p>
 
           <p className="text-xs text-[#57423C] leading-relaxed mt-3 max-w-md">
-            The National Service Scheme is a student volunteer program. College students volunteer each year to clean streets, fix hazards, and help neighbors.
+            Pin &amp; Fix is a community-driven civic action platform. Local volunteers collaborate each week to clean streets, fix hazards, and support neighbors.
           </p>
         </div>
       </div>
@@ -141,11 +140,11 @@ export const AboutTrustScreen: React.FC = () => {
         <div className="space-y-1 text-xs text-[#57423C]">
           <div className="flex items-center gap-2">
             <Building className="w-3.5 h-3.5 text-[#A03818]" />
-            <span>Community Civic Center & NSS Office</span>
+            <span>Community Civic Center &amp; Pin &amp; Fix Desk</span>
           </div>
           <div className="flex items-center gap-2">
             <Mail className="w-3.5 h-3.5 text-[#A03818]" />
-            <span>nss.ward4@gov.in</span>
+            <span>support@pinandfix.org</span>
           </div>
           <div className="flex items-center gap-2">
             <Phone className="w-3.5 h-3.5 text-[#A03818]" />

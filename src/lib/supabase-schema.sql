@@ -1,5 +1,5 @@
 -- ==============================================================================
--- NSS Community Corkboard - Supabase Complete Database Schema & Security
+-- Pin & Fix - Supabase Complete Database Schema & Security
 -- ==============================================================================
 
 -- 1. Enable Extensions
@@ -43,7 +43,7 @@ END $$;
 -- 3. Core Tables
 -- ==============================================================================
 
--- Coordinators (NSS Programme Officers / Admins)
+-- Coordinators (Unit Coordinators / Admins)
 CREATE TABLE IF NOT EXISTS public.coordinators (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS public.community_users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Volunteers (NSS Cadets)
+-- Volunteers (Pin & Fix Volunteers)
 CREATE TABLE IF NOT EXISTS public.volunteers (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name TEXT NOT NULL,

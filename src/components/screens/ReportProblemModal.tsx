@@ -424,7 +424,7 @@ export const ReportProblemModal: React.FC = () => {
 
         // 2. Direct Nominatim OpenStreetMap fallback if server response was not received
         if (!formatted) {
-          const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&email=24r01a05q2@cmrithyderabad.edu.in`;
+          const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&email=support@pinandfix.org`;
           const directRes = await fetch(nominatimUrl, {
             headers: {
               Accept: 'application/json',
@@ -482,7 +482,7 @@ export const ReportProblemModal: React.FC = () => {
 
         // Save in localStorage for the map to center on user's location
         try {
-          localStorage.setItem('nss_user_detected_location', JSON.stringify({ lat, lng }));
+          localStorage.setItem('pinfix_user_detected_location', JSON.stringify({ lat, lng }));
         } catch {}
 
         // Immediate placeholder with readable coordinates
@@ -548,7 +548,7 @@ export const ReportProblemModal: React.FC = () => {
       setDetectedCoords(coords);
       userHasEditedLocation.current = false;
       try {
-        localStorage.setItem('nss_user_detected_location', JSON.stringify(coords));
+        localStorage.setItem('pinfix_user_detected_location', JSON.stringify(coords));
       } catch {}
       reverseGeocodeCoords(coords.lat, coords.lng);
     },
@@ -972,7 +972,7 @@ export const ReportProblemModal: React.FC = () => {
             </div>
 
             <p className="text-[11px] text-[#7C695E] bg-[#FFF8F5] p-3 rounded-lg border border-[#DEC0B8]/60 text-center leading-relaxed">
-              🛡️ To maintain an authentic, spam-free board, an NSS Coordinator will review this notice before it is published onto the Public Problem Wall. Upvoting and volunteer task assignments will activate once approved.
+              🛡️ To maintain an authentic, spam-free board, a Community Coordinator will review this notice before it is published onto the Public Problem Wall. Upvoting and volunteer task assignments will activate once approved.
             </p>
 
             <div className="flex flex-col gap-2 pt-1">
@@ -2123,7 +2123,7 @@ export const ReportProblemModal: React.FC = () => {
                   Photo will appear here
                 </p>
                 <p className="text-[10px] text-[#8C7A70]">
-                  Add a clear photo to help NSS volunteers bring tools
+                  Add a clear photo to help Pin &amp; Fix volunteers bring tools
                 </p>
               </div>
             )}
@@ -2190,7 +2190,7 @@ export const ReportProblemModal: React.FC = () => {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-[#A03818] font-bold">3.</span>
-            <span><strong>Student Action:</strong> NSS Coordinator verifies notice within 2 hours to prevent duplicates and dispatch teams.</span>
+            <span><strong>Student Action:</strong> Community Coordinator verifies notice within 2 hours to prevent duplicates and dispatch teams.</span>
           </li>
         </ul>
       </div>

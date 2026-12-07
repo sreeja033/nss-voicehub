@@ -70,7 +70,7 @@ export const ProblemCard: React.FC<ProblemCardProps> = ({
           ) : problem.status === 'IN_PROGRESS' ? (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFDDAE]/70 text-[#7B5300] border border-[#E8A93A]/40 text-[10px] font-['Epilogue'] font-black uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E8A93A] animate-pulse" />
-              🟡 NSS Working
+              🟡 Volunteers Working
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFDBD1]/70 text-[#A03818] border border-[#A03818]/30 text-[10px] font-['Epilogue'] font-black uppercase tracking-wider">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import {
   ShieldCheck,
   ArrowRight,
@@ -55,14 +55,13 @@ export const VolunteerSignInScreen: React.FC = () => {
         {/* Seal and Title */}
         <div className="text-center pt-3 pb-3 border-b border-[#E3D4BE]">
           <div className="w-12 h-12 mx-auto mb-2 rounded-full p-0.5 bg-[#FFFDF8] border-2 border-[#38665E]">
-            <img
-              src={NSS_SEAL_URL}
-              alt="NSS Emblem"
+            <BrandLogo
+              alt="Pin & Fix Emblem"
               className="w-full h-full rounded-full object-cover"
             />
           </div>
           <span className="text-[9.5px] font-mono font-bold tracking-widest text-[#38665E] uppercase">
-            National Service Scheme
+            Pin &amp; Fix
           </span>
           <h1 className="font-['Epilogue'] font-black text-xl text-[#1F1B17] tracking-tight">
             Volunteer Login
@@ -108,12 +107,12 @@ export const VolunteerSignInScreen: React.FC = () => {
                   setVolunteerId(e.target.value);
                   if (idError) setIdError(null);
                 }}
-                placeholder="e.g. NSS-2024-ND-8492"
+                placeholder="e.g. PF-2026-9901"
                 className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] text-xs text-[#1F1B17] focus:outline-hidden focus:border-[#38665E] font-mono font-medium"
               />
             </div>
             <p className="text-[10px] text-[#7C695E] mt-1">
-              No password needed — verified directly against the active NSS roster.
+              No password needed — verified directly against the active Pin &amp; Fix roster.
             </p>
           </div>
 

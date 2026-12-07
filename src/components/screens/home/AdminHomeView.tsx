@@ -14,9 +14,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { formatRelativeTime } from '../../../utils/dateUtils';
-
-const NSS_SEAL_URL =
-  'https://images.unsplash.com/photo-1532629345422-7515f3d16bb9?auto=format&fit=crop&w=150&q=80';
+import { BrandLogo } from '../../common/BrandLogo';
 
 export const AdminHomeView: React.FC = () => {
   const {
@@ -69,9 +67,8 @@ export const AdminHomeView: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-b border-[#F1E6E0] pb-3.5">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl border-2 border-[#1D4ED8] shadow-xs overflow-hidden p-0.5 bg-[#FAF6ED] shrink-0">
-              <img
-                src={NSS_SEAL_URL}
-                alt="Coordinator Seal"
+              <BrandLogo
+                alt="Pin & Fix Coordinator Seal"
                 className="w-full h-full rounded-lg object-cover"
               />
             </div>

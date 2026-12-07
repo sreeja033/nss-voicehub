@@ -30,7 +30,7 @@ const FALLBACK_SOLVED_STORIES: Partial<Problem>[] = [
     id: 'story-1',
     title: 'Railway Colony Illegal Waste Dump Cleared & Native Saplings Planted',
     description:
-      'NSS Unit 3 mobilized 24 student cadets on a Sunday morning. Over 320kg of stagnant waste was cleared in coordination with municipal loaders. The perimeter wall was whitewashed with civic mural art, and 12 native neem saplings were planted with ongoing resident care adopted.',
+      'Pin & Fix Squad 3 mobilized 24 volunteers on a Sunday morning. Over 320kg of stagnant waste was cleared in coordination with municipal loaders. The perimeter wall was whitewashed with civic mural art, and 12 native neem saplings were planted with ongoing resident care adopted.',
     category: 'Garbage',
     location: 'Railway Colony Service Road, Ward 14',
     impactMetrics: '320kg Waste Removed • 12 Saplings Planted',
@@ -64,7 +64,7 @@ const FALLBACK_SOLVED_STORIES: Partial<Problem>[] = [
     id: 'story-3',
     title: 'Hazardous Open Storm Drain Grating Fabricated & Secured',
     description:
-      'A deep storm drain pit had caused multiple cycle punctures and pedestrian falls. NSS volunteers cordoned the trench with safety tape, engaged local metal fabricators, and secured heavy-duty iron slats preventing severe monsoon accidents.',
+      'A deep storm drain pit had caused multiple cycle punctures and pedestrian falls. Pin & Fix volunteers cordoned the trench with safety tape, engaged local metal fabricators, and secured heavy-duty iron slats preventing severe monsoon accidents.',
     category: 'Roads',
     location: 'Sector 4 Market Main Cross',
     impactMetrics: 'Safe Pedestrian Crossing Restored',
@@ -152,7 +152,7 @@ export const ImpactGalleryScreen: React.FC = () => {
             Verified Civic Transformations
           </h1>
           <p className="text-xs sm:text-sm text-[#57423C] max-w-2xl mt-0.5 leading-relaxed">
-            Every solved stamp on our corkboard requires authenticated before &amp; after photographic evidence uploaded by NSS cadets and approved by ward officers.
+            Every solved stamp on our corkboard requires authenticated before &amp; after photographic evidence uploaded by Pin &amp; Fix volunteers and approved by ward coordinators.
           </p>
         </div>
 
@@ -194,7 +194,7 @@ export const ImpactGalleryScreen: React.FC = () => {
 
             <div className="flex items-center gap-2 text-[11px] text-[#1B4B43] font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#1B4B43]" />
-              <span>Stamped by NSS Officers</span>
+              <span>Stamped by Coordinators</span>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ export const ImpactGalleryScreen: React.FC = () => {
                 <div className="mt-3 pt-2.5 border-t border-[#DEC0B8]/50 flex items-center justify-between text-[11px] text-[#7C695E]">
                   <span className="font-bold text-[#1B4B43] flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>NSS Verified</span>
+                    <span>Pin &amp; Fix Verified</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="flex items-center gap-0.5 font-['Epilogue'] font-bold text-[#A03818]">
@@ -419,13 +419,13 @@ export const ImpactGalleryScreen: React.FC = () => {
             <div className="p-3.5 bg-[#FAF6ED] border-l-3 border-[#A03818] rounded-r-xl space-y-1">
               <div className="flex items-center gap-1 text-[11px] font-['Epilogue'] font-black text-[#A03818]">
                 <Quote className="w-3.5 h-3.5 text-[#A03818]" />
-                <span>NSS Unit Motto</span>
+                <span>Pin &amp; Fix Motto</span>
               </div>
               <p className="text-xs italic text-[#57423C] leading-snug">
-                “Not Me But You — The essence of NSS is to see our neighbors’ struggles as our own civic responsibility.”
+                “Pin It. Fix It. Verify — Seeing our neighbors’ struggles as our shared civic responsibility.”
               </p>
               <div className="text-[10px] text-[#8C7A70] font-semibold pt-0.5">
-                — Ministry of Youth Affairs and Sports
+                — Pin &amp; Fix Civic Network
               </div>
             </div>
 
@@ -467,7 +467,7 @@ export const ImpactGalleryScreen: React.FC = () => {
                 <div className="w-4 h-4 rounded-full bg-[#B8EADE] text-[#1B4B43] flex items-center justify-center text-[10px] font-black shrink-0 mt-0.5">
                   ✓
                 </div>
-                <span><strong>College Students:</strong> Enroll in NSS to claim tasks &amp; log accredited service hours.</span>
+                <span><strong>Volunteers:</strong> Join Pin &amp; Fix to claim tasks &amp; log verified service hours.</span>
               </div>
             </div>
 
@@ -478,7 +478,7 @@ export const ImpactGalleryScreen: React.FC = () => {
                 className="w-full py-3 px-4 rounded-xl font-['Epilogue'] font-black text-xs sm:text-sm cork-btn-teal flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
               >
                 <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
-                <span>Join as NSS Volunteer</span>
+                <span>Join as Volunteer</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
@@ -494,7 +494,7 @@ export const ImpactGalleryScreen: React.FC = () => {
             {/* Trust badge */}
             <div className="pt-2 border-t border-[#B8EADE]/60 text-center">
               <span className="text-[10.5px] font-medium text-[#7C695E]">
-                Accredited NSS Hours • Ward Officer Verified
+                Verified Service Hours • Coordinator Approved
               </span>
             </div>
           </div>

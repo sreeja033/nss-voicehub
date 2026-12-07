@@ -50,7 +50,7 @@
       {
         "id": "up-1790336719261",
         "author": "Prof. S. R. Verma",
-        "role": "NSS District Coordinator",
+        "role": "Community District Coordinator",
         "timestamp": "Just now",
         "description": "Assigned to Aarav Sharma by Prof. S. R. Verma. Target: 2026-09-28. Materials: Asphalt cold patch, tamper, safety cones.",
         "tag": "COORDINATOR ASSIGNED"
@@ -58,7 +58,7 @@
       {
         "id": "up-1790336719254",
         "author": "Coordinator Dr. Verma",
-        "role": "NSS District Coordinator",
+        "role": "Community District Coordinator",
         "timestamp": "Just now",
         "description": "Report reviewed and approved. Added to unassigned queue for volunteer assignment.",
         "tag": "APPROVED"
@@ -81,7 +81,7 @@
     "assignedVolunteers": [
       "Aarav Sharma"
     ],
-    "assignedToVolunteerId": "NSS-2026-ND-9901",
+    "assignedToVolunteerId": "PF-2026-9901",
     "assignedBy": "Prof. S. R. Verma",
     "assignmentStatus": "PENDING",
     "targetDate": "2026-09-28",

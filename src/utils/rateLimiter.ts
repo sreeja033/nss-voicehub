@@ -5,8 +5,8 @@
  * Coordinated with server-side /api/reports/record-submission and Supabase database triggers.
  */
 
-const STORAGE_KEY = 'nss_report_submissions_history';
-const SESSION_TOKEN_KEY = 'nss_session_token';
+const STORAGE_KEY = 'pinfix_report_submissions_history';
+const SESSION_TOKEN_KEY = 'pinfix_session_token';
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
 export const ANON_RATE_LIMIT = 5;

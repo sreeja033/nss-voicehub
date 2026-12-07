@@ -340,7 +340,7 @@ export const ActionTrackerScreen: React.FC = () => {
         <div className="p-2.5 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] space-y-1 text-xs text-[#57423C]">
           <div className="flex flex-wrap items-center justify-between gap-1">
             <span>
-              Squad: <strong>{activeProblem.assignedSquad || 'NSS Civic Cadre'}</strong> • Lead:{' '}
+              Squad: <strong>{activeProblem.assignedSquad || 'Pin & Fix Civic Squad'}</strong> • Lead:{' '}
               <strong>{activeProblem.assignedLead || currentVolunteer.name}</strong>
             </span>
             {activeProblem.assignmentStatus && (
@@ -541,7 +541,7 @@ export const ActionTrackerScreen: React.FC = () => {
 
         <div className="text-xs text-[#57423C] space-y-2">
           <p className="leading-snug">
-            To stamp as <strong>SOLVED</strong>, NSS operational standards require at least one <strong>Before</strong> photo (initial hazard) and one <strong>After</strong> photo (remediation proof snapped on the spot with camera).
+            To stamp as <strong>SOLVED</strong>, Pin &amp; Fix operational standards require at least one <strong>Before</strong> photo (initial hazard) and one <strong>After</strong> photo (remediation proof snapped on the spot with camera).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {/* 1. Before Photo */}

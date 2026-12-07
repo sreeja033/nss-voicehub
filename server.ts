@@ -124,10 +124,10 @@ function readLocalAdminData(): any {
     }
   } catch {}
   return {
-    officerId: 'OFFICER-NSS-01',
+    officerId: 'OFFICER-PF-01',
     officerName: 'Prof. S. R. Verma',
-    unit: 'CMRIT NSS Unit 1 (Hyderabad)',
-    email: 'coordinator@nss.org',
+    unit: 'Pin & Fix Civic Unit 1',
+    email: 'coordinator@pinandfix.org',
     phone: '+91 98480 12345',
     broadcastNote: 'Notice: Heavy rain expected this week. Check drainage hotspots and prioritize road safety notices.',
   };
@@ -225,12 +225,12 @@ app.get('/api/reverse-geocode', async (req, res) => {
     }
     lastNominatimTimestamp = Date.now();
 
-    const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&email=24r01a05q2@cmrithyderabad.edu.in`;
+    const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&email=support@pinandfix.org`;
 
     const response = await fetch(nominatimUrl, {
       method: 'GET',
       headers: {
-        'User-Agent': 'NSS-Community-Corkboard/1.0 (contact: 24r01a05q2@cmrithyderabad.edu.in)',
+        'User-Agent': 'Pin-And-Fix/1.0 (contact: support@pinandfix.org)',
         'Referer': 'https://ais-pre-77yd6uvgwj24z5hai3dv6q-478376019499.asia-southeast1.run.app',
         'Accept': 'application/json',
       },
@@ -414,7 +414,7 @@ app.post('/api/coordinator/create-volunteer', async (req, res) => {
     let uniqueId = volunteerId ? String(volunteerId).trim().toUpperCase() : '';
     if (!uniqueId) {
       const randNum = Math.floor(1000 + Math.random() * 9000);
-      uniqueId = `NSS-2026-ND-${randNum}`;
+      uniqueId = `PF-2026-${randNum}`;
     }
 
     const localVolunteers = readLocalVolunteers();
@@ -431,7 +431,7 @@ app.post('/api/coordinator/create-volunteer', async (req, res) => {
       role: role || 'Volunteer',
       status: 'active',
       hours_completed: 0,
-      email: email || `${uniqueId.toLowerCase()}@nss.org`,
+      email: email || `${uniqueId.toLowerCase()}@pinandfix.org`,
       phone: phone || '',
       passcode: password || 'cadet123',
       created_at: nowIso,
@@ -609,7 +609,7 @@ app.post('/api/coordinator/verify-profile', async (req, res) => {
         id: user.id,
         name,
         officer_id: officerId,
-        title: 'NSS Programme Officer',
+        title: 'Unit Coordinator',
         unit: 'Central Ward 4',
       })
       .select('*')
@@ -1175,7 +1175,7 @@ app.post('/api/problems/:id/approve', (req, res) => {
     const newUpdate = {
       id: 'up-' + Date.now(),
       author: 'Coordinator Dr. Verma',
-      role: 'NSS District Coordinator',
+      role: 'Community District Coordinator',
       timestamp: 'Just now',
       description: 'Report reviewed and approved. Added to unassigned queue for volunteer assignment.',
       tag: 'APPROVED',
@@ -1208,7 +1208,7 @@ app.post('/api/problems/:id/assign', (req, res) => {
     const newTeam = {
       id: 'team-' + Date.now(),
       problem_id: id,
-      assigned_by: coordinatorId || 'OFFICER-NSS-01',
+      assigned_by: coordinatorId || 'OFFICER-PF-01',
       volunteer_id: volunteerId,
       created_at: new Date().toISOString(),
     };
@@ -1222,7 +1222,7 @@ app.post('/api/problems/:id/assign', (req, res) => {
     target.status = 'in_progress';
     target.moderationStatus = 'APPROVED';
     target.isApproved = true;
-    target.assignedSquad = squadName || 'NSS Civic Cadre';
+    target.assignedSquad = squadName || 'Pin & Fix Civic Squad';
     target.assignedLead = vName;
     target.assignedVolunteers = [vName];
     target.assignedToVolunteerId = volunteerId;
@@ -1234,7 +1234,7 @@ app.post('/api/problems/:id/assign', (req, res) => {
     const assignUpdate = {
       id: 'up-' + Date.now(),
       author: coord,
-      role: 'NSS District Coordinator',
+      role: 'Community District Coordinator',
       timestamp: 'Just now',
       description: `Assigned to ${vName} by ${coord}. Target: ${targetDate || 'Immediate'}. Materials: ${materialsNeeded || 'Standard kit'}.`,
       tag: 'COORDINATOR ASSIGNED',
@@ -1284,8 +1284,8 @@ app.post('/api/problems/:id/actions', (req, res) => {
       }
       const newUpdate = {
         id: newAction.id,
-        author: volunteerName || 'NSS Volunteer Cadre',
-        role: 'Field Cadet',
+        author: volunteerName || 'Pin & Fix Volunteer Squad',
+        role: 'Field Volunteer',
         timestamp: 'Just now',
         description,
         photoUrl: photoUrl || undefined,

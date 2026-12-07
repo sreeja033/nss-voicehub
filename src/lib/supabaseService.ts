@@ -189,8 +189,8 @@ export async function fetchAllProblems(): Promise<{ data: Problem[]; error: stri
       // Map actions to ProgressUpdate
       const updates: ProgressUpdate[] = (p.actions || []).map((a: any) => ({
         id: a.id,
-        author: a.volunteers?.name || 'NSS Volunteer Cadre',
-        role: 'NSS Cadet',
+        author: a.volunteers?.name || 'Community Volunteer Squad',
+        role: 'Field Volunteer',
         timestamp: new Date(a.created_at).toLocaleString(),
         description: a.description,
         photoUrl: a.photo_url || undefined,
@@ -228,7 +228,7 @@ export async function fetchAllProblems(): Promise<{ data: Problem[]; error: stri
         solvedPhotoUrl: afterAction?.photo_url || undefined,
         upvotes: p.upvote_count || (p.upvotes?.length ?? 0),
         adoptersCount: p.adoptions?.length ?? 0,
-        assignedSquad: primaryTeam ? 'NSS Civic Cadre' : undefined,
+        assignedSquad: primaryTeam ? 'Pin & Fix Civic Squad' : undefined,
         assignedLead: leadName,
         assignedVolunteers: assignedVolunteerNames.length > 0 ? assignedVolunteerNames : undefined,
         assignedToVolunteerId: leadVolId,
@@ -319,14 +319,24 @@ export async function createProblemInDb(params: {
     }
 
     // If a photo was supplied, also record it as an initial 'before' action
-    if (params.photoUrl) {
-      await supabase.from('actions').insert({
-        problem_id: newProb.id,
-        description: 'Initial photographic evidence submitted with civic report.',
-        photo_url: params.photoUrl,
-        photo_type: 'before',
-      });
-    }
+    // If a photo was supplied, also record it as an initial 'before' action
+   // If a photo was supplied, also record it as an initial 'before' action
+  if (params.photoUrl) {
+    // Resolve volunteer UUID if the report was submitted by a volunteer.
+    const reporterUuid = await resolveVolunteerUuid(params.reportedByUserId);
+
+    const { error: actionError } = await supabase.from("actions").insert({
+      problem_id: newProb.id,
+      description: "Initial photographic evidence submitted with civic report.",
+      photo_url: params.photoUrl,
+      photo_type: "before",
+      logged_by: reporterUuid,
+    });
+
+  if (actionError) {
+    console.error("Failed to create initial action:", actionError.message);
+  }
+}
 
     return {
       success: true,
@@ -423,13 +433,13 @@ export async function flagProblemInDb(params: {
     const shouldReflag = currentCount >= 3;
 
     await supabase
-      .from('problems')
+      .from("problems")
       .update({
         flag_count: currentCount,
         reflagged_by_community: shouldReflag,
-        ...(shouldReflag ? { status: 'pending_review' } : {}),
+        ...(shouldReflag ? { status: "pending_review" } : {}),
       })
-      .eq('id', params.problemId);
+      .eq("id", params.problemId);
 
     return { success: true, flagCount: currentCount, reflaggedToPending: shouldReflag };
   } catch (err: unknown) {
@@ -515,9 +525,11 @@ export async function assignProblemInDb(params: {
 
     // Explicitly update problem status to 'in_progress' to guarantee update even if DB trigger is delayed
     await supabase
-      .from('problems')
-      .update({ status: 'in_progress' })
-      .eq('id', params.problemId);
+      .from("problems")
+      .update({
+        status: "in_progress",
+      })
+      .eq("id", params.problemId);
 
     // Mirror to local API
     try {
@@ -548,33 +560,47 @@ export async function selfClaimProblemInDb(params: {
   });
 }
 
-/**
- * Log an action / progress update (Volunteer action)
- */
 export async function logActionInDb(params: {
   problemId: string;
   description: string;
   photoUrl: string;
-  photoType: 'before' | 'after' | 'progress';
+  photoType: "before" | "after" | "progress";
   volunteerId?: string | null;
   volunteerName?: string;
 }): Promise<{ success: boolean; error?: string }> {
   try {
     if (!isSupabaseConfigured()) {
       try {
-        const res = await fetch(`/api/problems/${encodeURIComponent(params.problemId)}/actions`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(params),
-        });
+        const res = await fetch(
+          `/api/problems/${encodeURIComponent(params.problemId)}/actions`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(params),
+          }
+        );
+
         if (res.ok) return { success: true };
       } catch {}
+
       return { success: true };
     }
 
+    // Convert VOL001 -> UUID from volunteers table
     const volUuid = await resolveVolunteerUuid(params.volunteerId);
 
-    const { error } = await supabase.from('actions').insert({
+    console.log("Volunteer ID received:", params.volunteerId);
+    console.log("Resolved UUID:", volUuid);
+    console.log("Problem ID:", params.problemId);
+
+    if (!volUuid) {
+      return {
+        success: false,
+        error: "Volunteer not found. Please login again.",
+      };
+    }
+
+    const { error } = await supabase.from("actions").insert({
       problem_id: params.problemId,
       description: params.description,
       photo_url: params.photoUrl,
@@ -582,28 +608,37 @@ export async function logActionInDb(params: {
       logged_by: volUuid,
     });
 
-    if (error) return { success: false, error: error.message };
+    if (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
 
-    // Mirror to local API
     try {
-      await fetch(`/api/problems/${encodeURIComponent(params.problemId)}/actions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(params),
-      });
+      await fetch(
+        `/api/problems/${encodeURIComponent(params.problemId)}/actions`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(params),
+        }
+      );
     } catch {}
 
     return { success: true };
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    return { success: false, error: msg };
+    return {
+      success: false,
+      error: msg,
+    };
   }
 }
-
 /**
- * Mark a problem as solved with before and after photo proof.
- * Database trigger `check_solved_photo_requirements` ensures at least 1 'before' and 1 'after' photo exist!
+ * Log an action / progress update (Volunteer action)
  */
+
 export async function resolveProblemInDb(params: {
   problemId: string;
   solvedPhotoUrl: string;
@@ -613,53 +648,42 @@ export async function resolveProblemInDb(params: {
   volunteerName?: string;
 }): Promise<{ success: boolean; error?: string }> {
   try {
-    if (!isSupabaseConfigured()) {
-      try {
-        const res = await fetch(`/api/problems/${encodeURIComponent(params.problemId)}/resolve`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(params),
-        });
-        if (res.ok) {
-          const json = await res.json();
-          return { success: true, ...json };
-        } else {
-          const errJson = await res.json().catch(() => ({}));
-          return { success: false, error: errJson.error || 'Failed to resolve problem' };
-        }
-      } catch (e: any) {
-        return { success: true };
-      }
-    }
-
     const volUuid = await resolveVolunteerUuid(params.volunteerId);
 
-    // 1. Ensure a 'before' photo exists in actions
+    if (!volUuid) {
+      return {
+        success: false,
+        error: "Volunteer not found.",
+      };
+    }
+
+    // Insert before photo if missing.
     if (params.beforePhotoUrl) {
       const { data: existingBefore } = await supabase
-        .from('actions')
-        .select('id')
-        .eq('problem_id', params.problemId)
-        .eq('photo_type', 'before')
+        .from("actions")
+        .select("id")
+        .eq("problem_id", params.problemId)
+        .eq("photo_type", "before")
         .limit(1);
 
       if (!existingBefore || existingBefore.length === 0) {
-        await supabase.from('actions').insert({
+        await supabase.from("actions").insert({
           problem_id: params.problemId,
-          description: 'Initial condition documentation.',
+          description: "Initial condition documentation.",
           photo_url: params.beforePhotoUrl,
-          photo_type: 'before',
+          photo_type: "before",
           logged_by: volUuid,
         });
       }
     }
 
-    // 2. Insert the 'after' photo in actions
-    const { error: afterErr } = await supabase.from('actions').insert({
+    // Insert after photo
+    const { error: afterErr } = await supabase.from("actions").insert({
       problem_id: params.problemId,
-      description: params.impactMetrics || 'Civic drive completed and resolved.',
+      description:
+        params.impactMetrics || "Civic drive completed and resolved.",
       photo_url: params.solvedPhotoUrl,
-      photo_type: 'after',
+      photo_type: "after",
       logged_by: volUuid,
     });
 
@@ -667,36 +691,27 @@ export async function resolveProblemInDb(params: {
       return { success: false, error: afterErr.message };
     }
 
-    // 3. Update problem status to 'solved' and set resolved_at
-    const nowIso = new Date().toISOString();
+    // Mark problem solved
     const { error: updateErr } = await supabase
-      .from('problems')
+      .from("problems")
       .update({
-        status: 'solved',
-        resolved_at: nowIso,
+        status: "solved",
+        resolved_at: new Date().toISOString(),
       })
-      .eq('id', params.problemId);
+      .eq("id", params.problemId);
 
     if (updateErr) {
       return { success: false, error: updateErr.message };
     }
 
-    // Mirror to local API
-    try {
-      await fetch(`/api/problems/${encodeURIComponent(params.problemId)}/resolve`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(params),
-      });
-    } catch {}
-
     return { success: true };
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return { success: false, error: msg };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
   }
 }
-
 /**
  * Fetch roster of all volunteers from public.volunteers
  */
@@ -717,8 +732,8 @@ export async function fetchVolunteersFromDb(): Promise<{ data: ProvisionedVolunt
       id: v.volunteer_id,
       name: v.name,
       unit: v.college_unit || 'Ward 4 Youth Wing',
-      role: 'NSS Cadet',
-      email: `${v.volunteer_id.toLowerCase()}@nss.internal`,
+      role: 'Field Volunteer',
+      email: `${v.volunteer_id.toLowerCase()}@pinandfix.internal`,
       status: v.status === 'active' ? 'ACTIVE' : 'SUSPENDED',
       dateProvisioned: new Date(v.created_at).toLocaleDateString(),
       hoursCompleted: v.hours_completed || 0,
@@ -753,7 +768,7 @@ export async function fetchVolunteerRecord(identifier: string) {
  */
 export async function toggleUpvoteInDb(problemId: string, userId?: string | null, sessionToken?: string): Promise<boolean> {
   try {
-    const token = sessionToken || (typeof window !== 'undefined' ? localStorage.getItem('nss_session_token') || 'anon-session' : 'anon-session');
+    const token = sessionToken || (typeof window !== 'undefined' ? localStorage.getItem('pinfix_session_token') || 'anon-session' : 'anon-session');
     
     // Check if upvote exists
     let query = supabase.from('upvotes').select('id').eq('problem_id', problemId);
@@ -789,7 +804,7 @@ export async function toggleUpvoteInDb(problemId: string, userId?: string | null
  */
 export async function toggleAdoptionInDb(problemId: string, userId?: string | null, sessionToken?: string): Promise<boolean> {
   try {
-    const token = sessionToken || (typeof window !== 'undefined' ? localStorage.getItem('nss_session_token') || 'anon-session' : 'anon-session');
+    const token = sessionToken || (typeof window !== 'undefined' ? localStorage.getItem('pinfix_session_token') || 'anon-session' : 'anon-session');
 
     let query = supabase.from('adoptions').select('id').eq('problem_id', problemId);
     if (userId) {

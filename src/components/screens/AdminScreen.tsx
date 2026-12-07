@@ -4,7 +4,7 @@ import { Pushpin } from '../common/Pushpin';
 import { RubberStamp } from '../common/RubberStamp';
 import { WashiTape } from '../common/WashiTape';
 import { VolunteerAvatar } from '../common/VolunteerAvatar';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import { ProvisionedVolunteer, Problem } from '../../types';
 import { AdminLoginScreen } from './AdminLoginScreen';
 import {
@@ -91,7 +91,7 @@ export const AdminScreen: React.FC = () => {
 
   const generateRandomId = () => {
     const randNum = Math.floor(1000 + Math.random() * 9000);
-    setCustomVolunteerId(`NSS-2026-ND-${randNum}`);
+    setCustomVolunteerId(`PF-2026-${randNum}`);
   };
 
   // Assignment Modal State
@@ -127,16 +127,16 @@ export const AdminScreen: React.FC = () => {
     }
 
     let finalId = customVolunteerId.trim();
-    // If user enters 4 raw digits (e.g. 7421), format cleanly as NSS-2026-ND-7421
+    // If user enters 4 raw digits (e.g. 7421), format cleanly as PF-2026-7421
     if (finalId && /^\d{4}$/.test(finalId)) {
-      finalId = `NSS-2026-ND-${finalId}`;
+      finalId = `PF-2026-${finalId}`;
     }
 
     const res = await provisionNewVolunteer({
       name: newVolunteerName.trim(),
       unit: newVolunteerUnit?.trim() || 'Ward Civic Unit',
       role: 'Volunteer',
-      email: `${newVolunteerName.toLowerCase().replace(/\s+/g, '.')}@nss.org`,
+      email: `${newVolunteerName.toLowerCase().replace(/\s+/g, '.')}@pinandfix.org`,
       phone: '',
       id: finalId || undefined,
     });
@@ -370,9 +370,8 @@ export const AdminScreen: React.FC = () => {
 
             <div className="flex items-center gap-3.5 pt-2 sm:pt-2.5">
               <div className="w-14 h-14 rounded-xl border-2 border-[#1D4ED8] shadow-xs overflow-hidden p-0.5 bg-[#FAF6ED] shrink-0">
-                <img
-                  src={NSS_SEAL_URL}
-                  alt="Coordinator Seal"
+                <BrandLogo
+                  alt="Pin & Fix Coordinator Seal"
                   className="w-full h-full rounded-lg object-cover"
                 />
               </div>
@@ -386,7 +385,7 @@ export const AdminScreen: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-[11px] font-mono text-[#1D4ED8] font-bold">
-                  ID: {adminData?.officerId || 'OFFICER-NSS-01'} • {adminData?.unit || 'CMRIT NSS Unit 1'}
+                  ID: {adminData?.officerId || 'OFFICER-PF-01'} • {adminData?.unit || 'Pin & Fix Civic Unit 1'}
                 </p>
                 <p className="text-xs text-[#57423C]">Helps organize volunteers and track fixes</p>
               </div>
@@ -832,7 +831,7 @@ export const AdminScreen: React.FC = () => {
                               <span className="font-['Epilogue'] font-bold text-xs text-[#1F1B17] block">
                                 {cadet.name}
                               </span>
-                              <span className="text-[10px] text-[#7C695E]">{cadet.email || 'NSS Volunteer'}</span>
+                              <span className="text-[10px] text-[#7C695E]">{cadet.email || 'Pin & Fix Volunteer'}</span>
                             </div>
                           </div>
                         </td>
@@ -1944,7 +1943,7 @@ export const AdminScreen: React.FC = () => {
                   type="text"
                   value={customVolunteerId}
                   onChange={(e) => setCustomVolunteerId(e.target.value.toUpperCase())}
-                  placeholder="e.g. NSS-2026-ND-8492 or VOL-01 (or leave blank)"
+                  placeholder="e.g. PF-2026-8492 or VOL-01 (or leave blank)"
                   className="w-full px-3 py-2 rounded-lg bg-white border border-[#DEC0B8] text-[#1F1B17] focus:outline-hidden focus:border-[#1D4ED8] font-mono text-xs font-semibold uppercase tracking-wider"
                 />
                 <p className="text-[10.5px] text-[#6E5A4E] leading-relaxed">
@@ -1955,7 +1954,7 @@ export const AdminScreen: React.FC = () => {
               <div className="p-2.5 rounded-lg bg-[#FAF6ED] border border-[#DEC0B8] text-[11px] text-[#57423C] flex items-center justify-between">
                 <span>Final Login ID Preview:</span>
                 <strong className="font-mono text-[#1D4ED8] font-bold text-xs">
-                  {customVolunteerId.trim() || 'Auto-generated on save (e.g. NSS-2026-ND-XXXX)'}
+                  {customVolunteerId.trim() || 'Auto-generated on save (e.g. PF-2026-XXXX)'}
                 </strong>
               </div>
 

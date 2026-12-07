@@ -124,7 +124,7 @@ export const CommunityHomeView: React.FC = () => {
             </h1>
 
             <p className="text-xs sm:text-sm text-[#57423C] leading-relaxed max-w-xl">
-              See a broken street lamp, uncovered manhole, or garbage pile? Post it here anonymously. NSS student cadets claim neighborhood notices, organize cleanup drives, and post verified photo proof.
+              See a broken street lamp, uncovered manhole, or garbage pile? Post it here anonymously. Pin &amp; Fix volunteers claim neighborhood notices, organize cleanup drives, and post verified photo proof.
             </p>
 
             {/* Resident location / quick status info */}
@@ -264,9 +264,9 @@ export const CommunityHomeView: React.FC = () => {
             <div className="pt-2 border-t border-[#DEC0B8]/60 flex items-center justify-between text-[11px] text-[#6E5A4E]">
               <span className="flex items-center gap-1 font-semibold text-[#1F1B17]">
                 <HeartHandshake className="w-3.5 h-3.5 text-[#A03818]" />
-                National Service Scheme
+                Pin &amp; Fix
               </span>
-              <span className="font-mono text-[10px] text-[#8C7A70]">Not Me But You</span>
+              <span className="font-mono text-[10px] text-[#8C7A70]">Pin It. Fix It. Verify</span>
             </div>
           </div>
 
@@ -526,10 +526,10 @@ export const CommunityHomeView: React.FC = () => {
                   Monthly Civic Drives Active
                 </h3>
                 <p className="text-[11px] text-[#6E5A4E] leading-relaxed">
-                  NSS cadet squads conduct weekly field surveys and sanitation drives across all wards.
+                  Pin &amp; Fix squads conduct weekly field surveys and sanitation drives across all wards.
                 </p>
                 <div className="p-2 rounded bg-white border border-[#DEC0B8]/60 text-[10.5px] text-[#57423C]">
-                  <span>Cadet Units active in Ward Central and East Zone</span>
+                  <span>Volunteer Units active in Ward Central and East Zone</span>
                 </div>
               </div>
             )}
@@ -537,7 +537,7 @@ export const CommunityHomeView: React.FC = () => {
 
           <div className="pt-3 mt-3 border-t border-[#DEC0B8]/40">
             <span className="text-[10.5px] text-[#8C7A70] block">
-              Powered by National Service Scheme (NSS)
+              Powered by Pin &amp; Fix
             </span>
           </div>
         </div>
@@ -635,7 +635,7 @@ export const CommunityHomeView: React.FC = () => {
                 ✓
               </div>
               <h2 className="font-['Epilogue'] font-black text-base text-[#1F1B17] tracking-tight">
-                Recently Resolved by NSS Volunteers
+                Recently Resolved by Volunteers
               </h2>
             </div>
             <button
@@ -711,10 +711,10 @@ export const CommunityHomeView: React.FC = () => {
       <div className="bg-[#FFF8F5] border border-[#DEC0B8] rounded-xl p-4 text-center text-xs text-[#6E5A4E] space-y-1">
         <div className="font-['Epilogue'] font-bold text-[#1F1B17] text-sm flex items-center justify-center gap-1.5">
           <HeartHandshake className="w-4 h-4 text-[#A03818]" />
-          <span>National Service Scheme • Neighborhood Civic Cadre</span>
+          <span>Pin &amp; Fix • Neighborhood Civic Network</span>
         </div>
         <p>
-          All citizen posts are submitted anonymously without personal tracking. NSS student volunteers review noticeboards and coordinate with local civic squads weekly.
+          All citizen posts are submitted anonymously without personal tracking. Pin &amp; Fix volunteers review noticeboards and coordinate with local civic squads weekly.
         </p>
       </div>
 

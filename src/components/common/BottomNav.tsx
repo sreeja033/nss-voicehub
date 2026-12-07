@@ -568,7 +568,7 @@ export const BottomNav: React.FC = () => {
                 >
                   <div className="flex items-center gap-2.5">
                     <Info className="w-4.5 h-4.5 shrink-0 text-[#A03818]" />
-                    <span>About NSS</span>
+                    <span>About Pin &amp; Fix</span>
                   </div>
                   {currentScreen === 'about' && <Pushpin color="rust" size="sm" />}
                 </button>
@@ -696,7 +696,7 @@ export const BottomNav: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-['Epilogue'] font-semibold">Ward 4 Live Noticeboard</span>
           </div>
-          <span className="font-mono text-[10px] text-[#8C7A70]">NSS 2026</span>
+          <span className="font-mono text-[10px] text-[#8C7A70]">Pin &amp; Fix</span>
         </div>
       </aside>
     </>

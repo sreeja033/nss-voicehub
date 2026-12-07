@@ -1,5 +1,5 @@
-// Service Worker for NSS Voice of the Community
-const CACHE_NAME = 'nss-voice-v1';
+// Service Worker for Pin & Fix
+const CACHE_NAME = 'pin-and-fix-v1';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

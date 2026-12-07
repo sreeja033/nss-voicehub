@@ -86,10 +86,10 @@ export const VolunteerHomeView: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-['Epilogue'] font-black text-lg text-[#1F1B17]">
-                  NSS Volunteer & Cadet Mission Hub
+                  Pin &amp; Fix Volunteer Mission Hub
                 </h2>
                 <p className="text-xs text-[#57423C]">
-                  Sign in with your authorized NSS Cadet ID to view assigned missions & log hours.
+                  Sign in with your authorized Pin &amp; Fix Volunteer ID to view assigned missions &amp; log hours.
                 </p>
               </div>
             </div>
@@ -115,7 +115,7 @@ export const VolunteerHomeView: React.FC = () => {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-4 h-4 rounded-full bg-[#B8EADE] text-[#1B4B43] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
-              <span>Accumulate NSS graduation hours</span>
+              <span>Accumulate verified service hours</span>
             </div>
           </div>
         </div>
@@ -297,7 +297,7 @@ export const VolunteerHomeView: React.FC = () => {
           <div className="p-4 bg-[#FFFDF8] border-2 border-dashed border-[#DEC0B8] rounded-xl text-center space-y-1 text-xs text-[#7C695E]">
             <p className="font-semibold text-[#1F1B17]">No active tasks assigned right now.</p>
             <p className="text-[11px]">
-              All civic tasks are assigned by the NSS Programme Officer. When a task is assigned to you, it will appear here with target date and safety requirements.
+              All civic tasks are assigned by the Unit Coordinator. When a task is assigned to you, it will appear here with target date and safety requirements.
             </p>
           </div>
         ) : (

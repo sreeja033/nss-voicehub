@@ -365,7 +365,7 @@ export const ProblemDetailScreen: React.FC = () => {
         </div>
 
         {(() => {
-          const sessionToken = typeof window !== 'undefined' ? (localStorage.getItem('nss_session_token') || 'anon-session') : 'anon-session';
+          const sessionToken = typeof window !== 'undefined' ? (localStorage.getItem('pinfix_session_token') || 'anon-session') : 'anon-session';
           const hasFlagged = Boolean(
             (currentCommunityMember?.id && selectedProblem.flaggedUserIds?.includes(currentCommunityMember.id)) ||
             (selectedProblem.flaggedSessionTokens?.includes(sessionToken))

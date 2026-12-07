@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { NSS_SEAL_URL } from '../../data/mockData';
+import { BrandLogo } from '../common/BrandLogo';
 import { Pushpin } from '../common/Pushpin';
 import { WashiTape } from '../common/WashiTape';
 import {
@@ -36,7 +36,7 @@ export const AdminLoginScreen: React.FC = () => {
 
     setIsLoading(true);
     try {
-      const res = await loginAdmin(trimmedPin, officerId.trim() || 'OFFICER-NSS-01');
+      const res = await loginAdmin(trimmedPin, officerId.trim() || 'OFFICER-PF-01');
       setIsLoading(false);
       if (res && res.success) {
         navigateTo('admin');
@@ -88,15 +88,14 @@ export const AdminLoginScreen: React.FC = () => {
         {/* Seal and Title */}
         <div className="text-center pt-4 pb-3 border-b border-[#E3D4BE]">
           <div className="w-14 h-14 mx-auto mb-2 rounded-full p-0.5 bg-[#FFFDF8] border-2 border-[#1D4ED8] shadow-xs">
-            <img
-              src={NSS_SEAL_URL}
-              alt="NSS Emblem"
+            <BrandLogo
+              alt="Pin & Fix Seal"
               className="w-full h-full rounded-full object-cover"
             />
           </div>
           <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3FF] border border-[#93C5FD] text-[#1D4ED8] text-[10px] font-['Epilogue'] font-bold uppercase tracking-wider mb-1">
             <Lock className="w-2.5 h-2.5" />
-            <span>Official NSS Officer Access</span>
+            <span>Official Coordinator Access</span>
           </div>
           <h1 className="font-['Epilogue'] font-black text-xl sm:text-2xl text-[#1F1B17] tracking-tight">
             Programme Officer Login
@@ -130,7 +129,7 @@ export const AdminLoginScreen: React.FC = () => {
                 type="text"
                 value={officerId}
                 onChange={(e) => setOfficerId(e.target.value)}
-                placeholder="e.g. OFFICER-NSS-01 or coordinator@nss.org"
+                placeholder="e.g. OFFICER-PF-01 or coordinator@pinandfix.org"
                 className="w-full pl-9 pr-3 py-2.5 bg-[#F8FAFC] border-2 border-[#DEC0B8] rounded-xl text-xs sm:text-sm font-mono text-[#1F1B17] focus:outline-none focus:border-[#1D4ED8] focus:bg-[#FFFDF8] transition-colors"
                 required
               />

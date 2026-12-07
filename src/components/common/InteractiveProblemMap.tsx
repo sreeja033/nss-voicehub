@@ -12,16 +12,16 @@ interface InteractiveProblemMapProps {
   className?: string;
 }
 
-// Default central coordinates for NSS Civic District (CMRIT / Medchal / Hyderabad region)
+// Default central coordinates for Pin & Fix Civic District
 export const DEFAULT_MAP_CENTER = {
   lat: 17.6033,
   lng: 78.4870,
 };
 
-export const NSS_OFFICE_LOCATION = {
+export const PINFIX_OFFICE_LOCATION = {
   lat: 17.6055,
   lng: 78.4885,
-  name: 'NSS Volunteer Office & Cadre HQ',
+  name: 'Pin & Fix Volunteer Hub HQ',
 };
 
 // Generates a deterministic coordinate offset for problems that don't have GPS coordinates yet
@@ -58,9 +58,9 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
   const [activeUserLoc, setActiveUserLoc] = useState<{ lat: number; lng: number } | null>(() => {
     if (userLocation) return userLocation;
     try {
-      const saved = localStorage.getItem('nss_user_detected_location');
+      const saved = localStorage.getItem('pinfix_user_detected_location');
       if (saved) return JSON.parse(saved);
-      const area = localStorage.getItem('nss_user_area_location');
+      const area = localStorage.getItem('pinfix_user_area_location');
       if (area) {
         const parsed = JSON.parse(area);
         if (parsed.lat && parsed.lng) return { lat: parsed.lat, lng: parsed.lng };
@@ -72,16 +72,16 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
 
   // Global callback bridge for popup buttons
   useEffect(() => {
-    (window as any).__nss_view_problem_detail = (id: string) => {
+    (window as any).__pinfix_view_problem_detail = (id: string) => {
       onNavigateToDetail(id);
     };
-    (window as any).__nss_select_problem = (id: string) => {
+    (window as any).__pinfix_select_problem = (id: string) => {
       onSelectProblem(id);
     };
 
     return () => {
-      delete (window as any).__nss_view_problem_detail;
-      delete (window as any).__nss_select_problem;
+      delete (window as any).__pinfix_view_problem_detail;
+      delete (window as any).__pinfix_select_problem;
     };
   }, [onNavigateToDetail, onSelectProblem]);
 
@@ -113,14 +113,14 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
     markersLayerRef.current = markersLayer;
     mapInstanceRef.current = map;
 
-    // NSS Volunteer Office Fixed Marker
-    const nssOfficeIcon = L.divIcon({
-      className: 'nss-office-icon-wrapper',
+    // Pin & Fix Volunteer Hub Fixed Marker
+    const hubIcon = L.divIcon({
+      className: 'pinfix-office-icon-wrapper',
       html: `
         <div style="transform: translate(-50%, -100%);" class="cursor-pointer group flex flex-col items-center select-none">
           <div style="background-color: #1B4B43; border: 2px solid #FFFDF8;" class="px-2 py-0.5 rounded-full text-white text-[11px] font-black shadow-lg flex items-center gap-1">
             <span style="color: #FCBB4A;">★</span>
-            <span style="letter-spacing: 0.02em; white-space: nowrap;">NSS Volunteer Office</span>
+            <span style="letter-spacing: 0.02em; white-space: nowrap;">Pin &amp; Fix Hub</span>
           </div>
           <div style="width: 2px; height: 10px; background-color: #1B4B43;"></div>
           <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #1B4B43; border: 1px solid white;"></div>
@@ -130,8 +130,8 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
       iconAnchor: [80, 36],
     });
 
-    const officeMarker = L.marker([NSS_OFFICE_LOCATION.lat, NSS_OFFICE_LOCATION.lng], {
-      icon: nssOfficeIcon,
+    const officeMarker = L.marker([PINFIX_OFFICE_LOCATION.lat, PINFIX_OFFICE_LOCATION.lng], {
+      icon: hubIcon,
       zIndexOffset: 1000,
     }).addTo(map);
 
@@ -140,7 +140,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
         <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
           <span style="background-color: #B8EADE; color: #1B4B43; font-weight: 800; font-size: 10px; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Reference HQ</span>
         </div>
-        <h4 style="font-weight: 800; color: #1F1B17; font-size: 13px; margin: 0 0 4px 0;">NSS Volunteer Cadre Headquarters</h4>
+        <h4 style="font-weight: 800; color: #1F1B17; font-size: 13px; margin: 0 0 4px 0;">Pin &amp; Fix Volunteer Headquarters</h4>
         <p style="font-size: 11px; color: #57423C; margin: 0;">Coordinating civic problem reporting, task verification, and rapid volunteer dispatch.</p>
       </div>
     `);
@@ -254,7 +254,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
           </p>
           <div style="display: flex; gap: 6px;">
             <button
-              onclick="window.__nss_view_problem_detail('${problem.id}')"
+              onclick="window.__pinfix_view_problem_detail('${problem.id}')"
               style="flex: 1; background-color: #A03818; color: white; border: none; padding: 6px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 2px 4px rgba(160,56,24,0.3);"
             >
               <span>View Details</span>
@@ -266,7 +266,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
 
       marker.bindPopup(popupContent, {
         closeButton: true,
-        className: 'nss-corkboard-popup',
+        className: 'pinfix-corkboard-popup',
       });
 
       marker.on('click', () => {
@@ -284,7 +284,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
     if (coordinatesList.length > 1 && !selectedProblemId) {
       try {
         const bounds = L.latLngBounds(coordinatesList);
-        bounds.extend([NSS_OFFICE_LOCATION.lat, NSS_OFFICE_LOCATION.lng]);
+        bounds.extend([PINFIX_OFFICE_LOCATION.lat, PINFIX_OFFICE_LOCATION.lng]);
         if (activeUserLoc) {
           bounds.extend([activeUserLoc.lat, activeUserLoc.lng]);
         }
@@ -327,7 +327,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
       marker.bindPopup(`
         <div style="font-family: var(--font-sans); padding: 4px; font-size: 11px;">
           <strong style="color: #1D4ED8;">📍 Your Detected Location</strong>
-          <p style="margin: 2px 0 0 0; color: #4B5563;">Active viewpoint on the NSS Community Map</p>
+          <p style="margin: 2px 0 0 0; color: #4B5563;">Active viewpoint on the Pin &amp; Fix Community Map</p>
         </div>
       `);
       userMarkerRef.current = marker;
@@ -352,7 +352,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
         const loc = { lat, lng };
         setActiveUserLoc(loc);
         try {
-          localStorage.setItem('nss_user_detected_location', JSON.stringify(loc));
+          localStorage.setItem('pinfix_user_detected_location', JSON.stringify(loc));
         } catch {}
 
         if (mapInstanceRef.current) {
@@ -367,10 +367,10 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
     );
   };
 
-  // Center on NSS Office
+  // Center on Pin & Fix Hub
   const handleCenterOffice = () => {
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.flyTo([NSS_OFFICE_LOCATION.lat, NSS_OFFICE_LOCATION.lng], 16, {
+      mapInstanceRef.current.flyTo([PINFIX_OFFICE_LOCATION.lat, PINFIX_OFFICE_LOCATION.lng], 16, {
         duration: 1.0,
       });
     }
@@ -398,11 +398,11 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
           )}
         </button>
 
-        {/* Center NSS Office Button */}
+        {/* Center Pin & Fix Hub Button */}
         <button
           type="button"
           onClick={handleCenterOffice}
-          title="Center on NSS Volunteer Office"
+          title="Center on Pin & Fix Volunteer Hub"
           className="w-9 h-9 rounded-xl bg-[#FFFDF8] border border-[#DEC0B8] shadow-md flex items-center justify-center text-[#1B4B43] hover:bg-[#B8EADE]/50 active:scale-95 transition-all cursor-pointer"
         >
           <Compass className="w-4 h-4 text-[#1B4B43]" />
@@ -426,7 +426,7 @@ export const InteractiveProblemMap: React.FC<InteractiveProblemMapProps> = ({
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <span className="text-[#1B4B43]">★</span>
-          <span className="text-[10px] text-[#1B4B43]">NSS HQ</span>
+          <span className="text-[10px] text-[#1B4B43]">Pin &amp; Fix HQ</span>
         </div>
       </div>
     </div>

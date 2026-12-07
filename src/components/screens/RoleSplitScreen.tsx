@@ -128,7 +128,7 @@ export const RoleSplitScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* ================= CARD 2: NSS VOLUNTEER CADET ================= */}
+        {/* ================= CARD 2: PIN & FIX VOLUNTEER ================= */}
         <div className="relative bg-[#FFFDF8] border-2 border-[#B8EADE] rounded-2xl p-5 sm:p-6 shadow-[0_4px_16px_rgba(43,38,34,0.06)] md:rotate-0.5 transition-all flex flex-col justify-between h-full overflow-visible">
           {/* Top decorations (positioned with sufficient room so pins and tapes are completely visible and not cut off) */}
           <div className="absolute -top-3.5 left-8 z-20">
@@ -145,13 +145,13 @@ export const RoleSplitScreen: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 stroke-[2.2]" />
               </div>
               <h2 className="font-['Epilogue'] font-black text-xl sm:text-2xl text-[#1F1B17] leading-tight">
-                NSS Volunteer
+                Pin &amp; Fix Volunteer
               </h2>
             </div>
 
             {/* 3. ONE short tagline only */}
             <p className="font-['Epilogue'] font-extrabold text-sm text-[#1B4B43] leading-snug">
-              Not Me But You – Civic Action Squad.
+              Pin It. Fix It. Verify – Civic Action Squad.
             </p>
 
             {/* 6. Exactly 2 checklist items under 6 words */}
@@ -190,7 +190,7 @@ export const RoleSplitScreen: React.FC = () => {
 
       {/* ONE shared note line below BOTH cards, centered */}
       <p className="text-center text-xs text-[#7C695E] mb-6">
-        Official NSS Unit credentials required for volunteer portal sign-in
+        Official Pin &amp; Fix Unit credentials required for volunteer portal sign-in
       </p>
 
       {/* ================= PROGRAMME OFFICER LOGIN (MORE VISUAL PRESENCE) ================= */}
@@ -201,10 +201,10 @@ export const RoleSplitScreen: React.FC = () => {
           </div>
           <div>
             <h3 className="font-['Epilogue'] font-black text-sm text-[#1F1B17]">
-              NSS Programme Officer &amp; Coordinator Portal
+              Pin &amp; Fix Coordinator &amp; Officer Portal
             </h3>
             <p className="text-xs text-[#6E5A4E]">
-              Restricted to verified NSS Programme Officers, University Directors &amp; Unit Coordinators.
+              Restricted to verified Pin &amp; Fix Coordinators, Unit Leads &amp; Task Moderators.
             </p>
           </div>
         </div>
